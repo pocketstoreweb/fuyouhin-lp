@@ -3,1317 +3,1158 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>便利屋・不用品回収｜お片付け本舗 地域密着でスピード対応</title>
+<meta name="description" content="浜松・掛川・磐田・袋井の不用品回収・粗大ゴミ回収。最短30分即日対応、追加料金なし、軽トラ積み放題9,800円〜。見積無料・LINE相談OK。静岡の格安不用品回収業者。">
+<meta name="keywords" content="不用品回収,粗大ゴミ回収,即日対応,静岡,浜松,掛川,磐田,袋井,格安,見積無料">
+<title>【即日対応】不用品回収・粗大ゴミ回収｜浜松・掛川・磐田・袋井エリア｜軽トラ積み放題9,800円〜</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&family=Oswald:wght@600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&family=Inter:wght@700;900&display=swap" rel="stylesheet">
 <style>
+  /* ===== RESET & BASE ===== */
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
   :root {
-    --blue-dark: #0a2d6e;
-    --blue-mid: #1a4ba8;
-    --blue-light: #2d6dd4;
-    --blue-pale: #e8f0fc;
-    --orange: #f47c20;
-    --orange-dark: #d96510;
-    --orange-light: #ffa64d;
-    --orange-pale: #fff4e8;
-    --white: #ffffff;
-    --gray-100: #f5f7fb;
-    --gray-200: #e2e8f0;
-    --gray-500: #64748b;
-    --gray-700: #334155;
-    --gray-900: #0f172a;
-    --shadow-sm: 0 2px 8px rgba(10,45,110,0.08);
-    --shadow-md: 0 4px 20px rgba(10,45,110,0.13);
-    --shadow-lg: 0 8px 40px rgba(10,45,110,0.18);
+    --orange: #FF6B1A;
+    --orange-dark: #E55A0A;
+    --orange-light: #FFF3EB;
+    --line-green: #06C755;
+    --line-green-dark: #05A847;
+    --black: #111111;
+    --gray-dark: #333333;
+    --gray: #666666;
+    --gray-light: #F5F5F5;
+    --white: #FFFFFF;
+    --border: #E8E8E8;
+    --shadow: 0 4px 20px rgba(0,0,0,0.10);
+    --shadow-sm: 0 2px 8px rgba(0,0,0,0.08);
     --radius: 12px;
-    --radius-lg: 20px;
+    --radius-sm: 8px;
   }
-
-  * { margin: 0; padding: 0; box-sizing: border-box; }
-
   html { scroll-behavior: smooth; }
-
   body {
     font-family: 'Noto Sans JP', sans-serif;
-    color: var(--gray-900);
+    color: var(--black);
     background: var(--white);
-    overflow-x: hidden;
+    line-height: 1.7;
+    font-size: 16px;
+    padding-bottom: 80px; /* fixed CTA分 */
   }
 
-  /* ===== STICKY CTA BAR ===== */
-  .sticky-cta {
-    position: fixed;
-    bottom: 0; left: 0; right: 0;
-    z-index: 1000;
-    background: var(--white);
-    box-shadow: 0 -4px 20px rgba(10,45,110,0.15);
-    padding: 12px 16px;
-    display: flex;
-    gap: 10px;
-  }
-  .sticky-cta a {
-    flex: 1;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 8px;
-    padding: 14px 8px;
-    border-radius: var(--radius);
-    font-weight: 700;
-    font-size: 15px;
-    text-decoration: none;
-    transition: transform 0.15s, box-shadow 0.15s;
-  }
-  .sticky-cta a:active { transform: scale(0.97); }
-  .btn-line {
-    background: #06c755;
-    color: var(--white);
-    box-shadow: 0 4px 14px rgba(6,199,85,0.35);
-  }
-  .btn-tel {
+  /* ===== UTILS ===== */
+  .container { max-width: 640px; margin: 0 auto; padding: 0 20px; }
+  .text-center { text-align: center; }
+  .section { padding: 56px 0; }
+  .section-alt { background: var(--gray-light); }
+  .section-dark { background: var(--black); color: var(--white); }
+
+  /* ===== SECTION HEADER ===== */
+  .section-header { text-align: center; margin-bottom: 32px; }
+  .section-label {
+    display: inline-block;
     background: var(--orange);
     color: var(--white);
-    box-shadow: 0 4px 14px rgba(244,124,32,0.35);
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    padding: 4px 12px;
+    border-radius: 20px;
+    margin-bottom: 10px;
   }
-  .btn-mail {
-    background: var(--blue-mid);
-    color: var(--white);
-    box-shadow: 0 4px 14px rgba(26,75,168,0.35);
-    font-size: 13px;
+  .section-title {
+    font-size: 22px;
+    font-weight: 900;
+    line-height: 1.4;
+    color: var(--black);
   }
-  .btn-icon { font-size: 20px; }
+  .section-title span { color: var(--orange); }
+  .section-dark .section-title { color: var(--white); }
 
-  /* ===== HEADER ===== */
-  header {
-    background: var(--blue-dark);
+  /* ===== TOP BAR ===== */
+  .topbar {
+    background: var(--black);
     color: var(--white);
-    padding: 12px 20px;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    position: sticky;
-    top: 0;
-    z-index: 900;
-    box-shadow: 0 2px 12px rgba(10,45,110,0.3);
-  }
-  .logo {
-    font-family: 'Oswald', sans-serif;
-    font-size: 20px;
-    font-weight: 700;
-    letter-spacing: 1px;
-    color: var(--white);
-  }
-  .logo span { color: var(--orange); }
-  .header-tel {
+    text-align: center;
     font-size: 13px;
-    color: rgba(255,255,255,0.85);
-    text-align: right;
-  }
-  .header-tel a {
-    color: var(--orange-light);
     font-weight: 700;
-    font-size: 18px;
-    text-decoration: none;
-    display: block;
-    letter-spacing: 0.5px;
+    padding: 9px 16px;
+    letter-spacing: 0.03em;
   }
+  .topbar span { color: var(--orange); }
 
   /* ===== HERO ===== */
   .hero {
-    background: linear-gradient(145deg, var(--blue-dark) 0%, var(--blue-mid) 60%, var(--blue-light) 100%);
+    background: linear-gradient(145deg, #111 0%, #1a1a1a 100%);
     color: var(--white);
-    padding: 48px 20px 60px;
+    padding: 40px 0 48px;
     position: relative;
     overflow: hidden;
   }
   .hero::before {
     content: '';
     position: absolute;
-    top: -60px; right: -60px;
-    width: 240px; height: 240px;
-    background: var(--orange);
-    opacity: 0.12;
+    top: -40px; right: -40px;
+    width: 220px; height: 220px;
+    background: radial-gradient(circle, rgba(255,107,26,0.25) 0%, transparent 70%);
     border-radius: 50%;
   }
   .hero::after {
     content: '';
     position: absolute;
-    bottom: -80px; left: -40px;
-    width: 200px; height: 200px;
-    background: var(--blue-light);
-    opacity: 0.3;
+    bottom: -60px; left: -30px;
+    width: 180px; height: 180px;
+    background: radial-gradient(circle, rgba(6,199,85,0.15) 0%, transparent 70%);
     border-radius: 50%;
   }
   .hero-badge {
-    display: inline-block;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
     background: var(--orange);
     color: var(--white);
     font-size: 13px;
     font-weight: 700;
     padding: 5px 14px;
-    border-radius: 99px;
+    border-radius: 20px;
     margin-bottom: 16px;
-    animation: fadeUp 0.6s ease both;
+    animation: pulse 2s infinite;
   }
-  .hero h1 {
+  @keyframes pulse {
+    0%,100% { box-shadow: 0 0 0 0 rgba(255,107,26,0.5); }
+    50% { box-shadow: 0 0 0 8px rgba(255,107,26,0); }
+  }
+  .hero-badge::before { content: '●'; font-size: 10px; }
+  .hero-title {
     font-size: 30px;
     font-weight: 900;
-    line-height: 1.35;
-    margin-bottom: 14px;
-    animation: fadeUp 0.6s 0.1s ease both;
-  }
-  .hero h1 em {
-    font-style: normal;
-    color: var(--orange-light);
-    position: relative;
-  }
-  .hero-sub {
-    font-size: 15px;
-    line-height: 1.7;
-    color: rgba(255,255,255,0.88);
-    margin-bottom: 28px;
-    animation: fadeUp 0.6s 0.2s ease both;
-  }
-  .hero-cta {
-    display: flex;
-    flex-direction: column;
-    gap: 12px;
-    animation: fadeUp 0.6s 0.3s ease both;
-  }
-  .cta-primary {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 10px;
-    background: #06c755;
-    color: var(--white);
-    font-size: 18px;
-    font-weight: 700;
-    padding: 18px;
-    border-radius: var(--radius);
-    text-decoration: none;
-    box-shadow: 0 6px 24px rgba(6,199,85,0.4);
-    transition: transform 0.2s, box-shadow 0.2s;
-  }
-  .cta-primary:active { transform: scale(0.97); }
-  .cta-secondary {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 10px;
-    background: var(--orange);
-    color: var(--white);
-    font-size: 18px;
-    font-weight: 700;
-    padding: 18px;
-    border-radius: var(--radius);
-    text-decoration: none;
-    box-shadow: 0 6px 24px rgba(244,124,32,0.4);
-    transition: transform 0.2s, box-shadow 0.2s;
-  }
-  .cta-secondary:active { transform: scale(0.97); }
-  .hero-note {
-    margin-top: 14px;
-    font-size: 12px;
-    color: rgba(255,255,255,0.65);
-    text-align: center;
-    animation: fadeUp 0.6s 0.4s ease both;
-  }
-  .trust-row {
-    display: flex;
-    gap: 12px;
-    margin-top: 28px;
-    animation: fadeUp 0.6s 0.5s ease both;
-  }
-  .trust-item {
-    flex: 1;
-    background: rgba(255,255,255,0.12);
-    border-radius: var(--radius);
-    padding: 14px 8px;
-    text-align: center;
-    backdrop-filter: blur(4px);
-    border: 1px solid rgba(255,255,255,0.15);
-  }
-  .trust-num {
-    font-family: 'Oswald', sans-serif;
-    font-size: 26px;
-    font-weight: 700;
-    color: var(--orange-light);
-    line-height: 1;
-  }
-  .trust-label {
-    font-size: 11px;
-    color: rgba(255,255,255,0.8);
-    margin-top: 4px;
     line-height: 1.3;
-  }
-
-  /* ===== SECTION COMMON ===== */
-  section { padding: 60px 20px; }
-  .section-label {
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
-    font-size: 13px;
-    font-weight: 700;
-    color: var(--orange);
-    text-transform: uppercase;
-    letter-spacing: 1.5px;
     margin-bottom: 10px;
   }
-  .section-label::before {
-    content: '';
-    width: 24px; height: 3px;
-    background: var(--orange);
-    border-radius: 2px;
-  }
-  h2 {
-    font-size: 24px;
-    font-weight: 900;
-    color: var(--blue-dark);
-    line-height: 1.35;
-    margin-bottom: 8px;
-  }
-  h2 span { color: var(--orange); }
-  .section-desc {
-    font-size: 14px;
-    color: var(--gray-500);
-    line-height: 1.7;
-    margin-bottom: 32px;
-  }
-
-  /* ===== PRICE ===== */
-  .price-section { background: var(--gray-100); }
-  .price-grid {
-    display: flex;
-    flex-direction: column;
-    gap: 14px;
-  }
-  .price-card {
-    background: var(--white);
-    border-radius: var(--radius-lg);
-    padding: 22px 20px;
-    box-shadow: var(--shadow-sm);
-    border-left: 5px solid var(--blue-light);
-    display: flex;
-    align-items: center;
-    gap: 16px;
-    opacity: 0;
-    transform: translateX(-20px);
-    transition: opacity 0.5s, transform 0.5s, box-shadow 0.2s;
-  }
-  .price-card.visible {
-    opacity: 1;
-    transform: translateX(0);
-  }
-  .price-card:nth-child(2) { transition-delay: 0.1s; }
-  .price-card:nth-child(3) { transition-delay: 0.2s; }
-  .price-card:nth-child(4) { transition-delay: 0.3s; }
-  .price-card:active { box-shadow: var(--shadow-md); }
-  .price-icon { font-size: 32px; flex-shrink: 0; }
-  .price-info { flex: 1; }
-  .price-name {
-    font-weight: 700;
+  .hero-title .accent { color: var(--orange); }
+  .hero-title .accent2 { color: #FFD700; }
+  .hero-subtitle {
     font-size: 15px;
-    color: var(--blue-dark);
-    margin-bottom: 4px;
-  }
-  .price-amount {
-    font-family: 'Oswald', sans-serif;
-    font-size: 22px;
-    font-weight: 700;
-    color: var(--orange);
-  }
-  .price-amount small {
-    font-family: 'Noto Sans JP', sans-serif;
-    font-size: 12px;
-    color: var(--gray-500);
-    font-weight: 400;
-  }
-  .price-note {
-    font-size: 11px;
-    color: var(--gray-500);
-    margin-top: 3px;
-    line-height: 1.4;
-  }
-  .price-disclaimer {
-    margin-top: 16px;
-    padding: 14px 16px;
-    background: var(--blue-pale);
-    border-radius: var(--radius);
-    font-size: 12px;
-    color: var(--blue-mid);
+    color: rgba(255,255,255,0.8);
+    margin-bottom: 24px;
     line-height: 1.6;
   }
 
-  /* ===== SERVICES ===== */
-  .services-grid {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 14px;
+  /* 価格カード */
+  .price-card {
+    background: var(--orange);
+    border-radius: var(--radius);
+    padding: 20px;
+    margin-bottom: 20px;
+    position: relative;
+    overflow: hidden;
   }
-  .service-card {
-    background: var(--white);
-    border-radius: var(--radius-lg);
-    padding: 22px 16px;
-    text-align: center;
-    box-shadow: var(--shadow-sm);
-    border: 2px solid transparent;
-    transition: border-color 0.2s, box-shadow 0.2s, transform 0.2s;
-    opacity: 0;
-    transform: translateY(20px);
-    transition: opacity 0.5s, transform 0.5s;
+  .price-card::before {
+    content: '';
+    position: absolute;
+    top: 0; right: 0;
+    width: 80px; height: 80px;
+    background: rgba(255,255,255,0.1);
+    border-radius: 50%;
+    transform: translate(20px, -20px);
   }
-  .service-card.visible {
-    opacity: 1;
-    transform: translateY(0);
-  }
-  .service-card:nth-child(2) { transition-delay: 0.08s; }
-  .service-card:nth-child(3) { transition-delay: 0.16s; }
-  .service-card:nth-child(4) { transition-delay: 0.24s; }
-  .service-card:nth-child(5) { transition-delay: 0.32s; }
-  .service-card:nth-child(6) { transition-delay: 0.40s; }
-  .service-emoji { font-size: 34px; margin-bottom: 10px; }
-  .service-name {
+  .price-label {
+    font-size: 13px;
     font-weight: 700;
-    font-size: 14px;
-    color: var(--blue-dark);
-    line-height: 1.3;
+    color: rgba(255,255,255,0.85);
+    margin-bottom: 4px;
+  }
+  .price-main {
+    font-size: 42px;
+    font-weight: 900;
+    font-family: 'Inter', sans-serif;
+    color: var(--white);
+    line-height: 1;
+  }
+  .price-main small { font-size: 18px; font-weight: 700; }
+  .price-note {
+    font-size: 12px;
+    color: rgba(255,255,255,0.8);
+    margin-top: 6px;
   }
 
-  /* ===== WHY US ===== */
-  .why-section { background: var(--blue-dark); color: var(--white); }
-  .why-section h2 { color: var(--white); }
-  .why-grid {
+  /* 特徴バッジ */
+  .hero-badges {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 24px;
+  }
+  .badge-item {
+    background: rgba(255,255,255,0.12);
+    border: 1px solid rgba(255,255,255,0.2);
+    color: var(--white);
+    font-size: 12px;
+    font-weight: 700;
+    padding: 6px 12px;
+    border-radius: 20px;
+  }
+  .badge-item.green { background: rgba(6,199,85,0.2); border-color: var(--line-green); }
+
+  /* エリア */
+  .hero-area {
+    background: rgba(255,255,255,0.08);
+    border: 1px solid rgba(255,255,255,0.15);
+    border-radius: var(--radius-sm);
+    padding: 12px 16px;
+    font-size: 13px;
+  }
+  .hero-area strong { color: var(--orange); display: block; margin-bottom: 4px; font-size: 12px; }
+
+  /* ===== HERO CTAボタン ===== */
+  .hero-cta { display: flex; flex-direction: column; gap: 12px; margin-top: 24px; }
+  .btn-line {
+    display: flex; align-items: center; justify-content: center; gap: 10px;
+    background: var(--line-green);
+    color: var(--white);
+    font-size: 17px; font-weight: 900;
+    padding: 18px 24px;
+    border-radius: var(--radius);
+    text-decoration: none;
+    box-shadow: 0 4px 16px rgba(6,199,85,0.4);
+    transition: all 0.2s;
+  }
+  .btn-line:active { transform: scale(0.97); }
+  .btn-line svg { width: 24px; height: 24px; flex-shrink: 0; }
+  .btn-tel {
+    display: flex; align-items: center; justify-content: center; gap: 10px;
+    background: var(--white);
+    color: var(--black);
+    font-size: 17px; font-weight: 900;
+    padding: 16px 24px;
+    border-radius: var(--radius);
+    text-decoration: none;
+    box-shadow: var(--shadow);
+    transition: all 0.2s;
+  }
+  .btn-tel:active { transform: scale(0.97); }
+  .btn-tel svg { width: 20px; height: 20px; color: var(--orange); flex-shrink: 0; }
+  .btn-sub {
+    font-size: 11px; font-weight: 400;
+    opacity: 0.75;
+    display: block;
+    margin-top: 2px;
+  }
+
+  /* ===== TRUST STRIP ===== */
+  .trust-strip {
+    background: var(--orange);
+    padding: 14px 20px;
+    overflow: hidden;
+  }
+  .trust-strip-inner {
+    display: flex;
+    gap: 24px;
+    white-space: nowrap;
+    animation: marquee 20s linear infinite;
+  }
+  @keyframes marquee {
+    from { transform: translateX(0); }
+    to { transform: translateX(-50%); }
+  }
+  .trust-item {
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--white);
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    flex-shrink: 0;
+  }
+  .trust-item::before { content: '✓'; font-size: 14px; }
+
+  /* ===== LINE SECTION ===== */
+  .line-section {
+    background: linear-gradient(135deg, #06C755 0%, #05A847 100%);
+    padding: 40px 0;
+    color: var(--white);
+  }
+  .line-steps {
     display: flex;
     flex-direction: column;
-    gap: 16px;
+    gap: 12px;
+    margin: 20px 0 24px;
   }
-  .why-card {
+  .line-step {
     display: flex;
-    gap: 16px;
-    align-items: flex-start;
-    background: rgba(255,255,255,0.07);
-    border: 1px solid rgba(255,255,255,0.12);
-    border-radius: var(--radius-lg);
-    padding: 20px;
-    opacity: 0;
-    transform: translateY(20px);
-    transition: opacity 0.5s, transform 0.5s;
+    align-items: center;
+    gap: 14px;
+    background: rgba(255,255,255,0.15);
+    border-radius: var(--radius-sm);
+    padding: 14px 16px;
   }
-  .why-card.visible { opacity: 1; transform: translateY(0); }
-  .why-card:nth-child(2) { transition-delay: 0.1s; }
-  .why-card:nth-child(3) { transition-delay: 0.2s; }
-  .why-card:nth-child(4) { transition-delay: 0.3s; }
-  .why-card:nth-child(5) { transition-delay: 0.4s; }
-  .why-num {
-    font-family: 'Oswald', sans-serif;
-    font-size: 36px;
-    font-weight: 700;
-    color: var(--orange);
-    line-height: 1;
+  .line-step-num {
+    width: 32px; height: 32px;
+    background: var(--white);
+    color: var(--line-green);
+    border-radius: 50%;
+    font-size: 14px; font-weight: 900;
+    display: flex; align-items: center; justify-content: center;
     flex-shrink: 0;
-    width: 40px;
   }
-  .why-body h3 {
-    font-size: 16px;
-    font-weight: 700;
-    margin-bottom: 6px;
-    color: var(--orange-light);
+  .line-step-text { font-size: 14px; font-weight: 700; line-height: 1.4; }
+  .line-step-text small { font-size: 12px; font-weight: 400; opacity: 0.85; display: block; margin-top: 2px; }
+  .btn-line-big {
+    display: flex; align-items: center; justify-content: center; gap: 12px;
+    background: var(--white);
+    color: var(--line-green);
+    font-size: 18px; font-weight: 900;
+    padding: 20px 24px;
+    border-radius: var(--radius);
+    text-decoration: none;
+    box-shadow: 0 6px 20px rgba(0,0,0,0.2);
+    transition: all 0.2s;
   }
-  .why-body p {
+  .btn-line-big:active { transform: scale(0.97); }
+  .btn-line-big svg { width: 26px; height: 26px; flex-shrink: 0; }
+
+  /* ===== REASONS ===== */
+  .reasons-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    margin-top: 24px;
+  }
+  .reason-card {
+    background: var(--white);
+    border: 1.5px solid var(--border);
+    border-radius: var(--radius);
+    padding: 20px 16px;
+    text-align: center;
+    box-shadow: var(--shadow-sm);
+    transition: transform 0.2s, box-shadow 0.2s;
+  }
+  .reason-card:active { transform: scale(0.98); }
+  .reason-icon {
+    font-size: 32px;
+    margin-bottom: 10px;
+    display: block;
+  }
+  .reason-title {
     font-size: 13px;
-    line-height: 1.7;
-    color: rgba(255,255,255,0.78);
+    font-weight: 900;
+    color: var(--black);
+    margin-bottom: 6px;
+    line-height: 1.3;
+  }
+  .reason-desc {
+    font-size: 11px;
+    color: var(--gray);
+    line-height: 1.5;
+  }
+
+  /* ===== PRICE TABLE ===== */
+  .price-table { margin-top: 24px; }
+  .price-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 16px 20px;
+    border-bottom: 1px solid var(--border);
+    background: var(--white);
+  }
+  .price-row:first-child { border-radius: var(--radius) var(--radius) 0 0; }
+  .price-row:last-child { border-bottom: none; border-radius: 0 0 var(--radius) var(--radius); }
+  .price-row.highlight { background: var(--orange-light); }
+  .price-plan-name { font-size: 14px; font-weight: 700; }
+  .price-plan-sub { font-size: 11px; color: var(--gray); margin-top: 2px; }
+  .price-amount {
+    font-size: 20px;
+    font-weight: 900;
+    font-family: 'Inter', sans-serif;
+    color: var(--orange);
+  }
+  .price-amount small { font-size: 13px; font-weight: 700; }
+  .price-notes {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 16px;
+  }
+  .price-note-tag {
+    background: var(--orange-light);
+    color: var(--orange-dark);
+    font-size: 12px;
+    font-weight: 700;
+    padding: 6px 12px;
+    border-radius: 20px;
+    border: 1px solid rgba(255,107,26,0.2);
+  }
+
+  /* ===== WORKS (Before/After) ===== */
+  .works-list { display: flex; flex-direction: column; gap: 20px; margin-top: 24px; }
+  .work-card {
+    background: var(--white);
+    border-radius: var(--radius);
+    overflow: hidden;
+    box-shadow: var(--shadow);
+    border: 1px solid var(--border);
+  }
+  .work-images {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+  }
+  .work-img-box {
+    position: relative;
+    background: #E8E8E8;
+    aspect-ratio: 4/3;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+  }
+  .work-img-box + .work-img-box { border-left: 3px solid var(--white); }
+  .work-img-label {
+    position: absolute;
+    top: 8px; left: 8px;
+    font-size: 10px; font-weight: 900;
+    padding: 3px 8px;
+    border-radius: 4px;
+    letter-spacing: 0.05em;
+  }
+  .before-label { background: var(--gray-dark); color: var(--white); }
+  .after-label { background: var(--line-green); color: var(--white); }
+  .work-img-placeholder {
+    font-size: 36px;
+    text-align: center;
+    line-height: 1;
+  }
+  .work-img-placeholder small { font-size: 10px; color: var(--gray); display: block; margin-top: 4px; }
+  .work-info { padding: 16px; }
+  .work-title { font-size: 15px; font-weight: 900; margin-bottom: 8px; }
+  .work-meta {
+    display: flex; gap: 16px;
+    font-size: 13px; color: var(--gray);
+  }
+  .work-meta span { display: flex; align-items: center; gap: 4px; }
+  .work-price-tag {
+    display: inline-block;
+    background: var(--orange);
+    color: var(--white);
+    font-size: 16px; font-weight: 900;
+    padding: 6px 14px;
+    border-radius: 6px;
+    margin-top: 10px;
+    font-family: 'Inter', sans-serif;
+  }
+
+  /* ===== REVIEWS ===== */
+  .reviews-list { display: flex; flex-direction: column; gap: 16px; margin-top: 24px; }
+  .review-card {
+    background: var(--white);
+    border-radius: var(--radius);
+    padding: 20px;
+    box-shadow: var(--shadow-sm);
+    border: 1px solid var(--border);
+  }
+  .review-header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 10px;
+  }
+  .review-avatar {
+    width: 44px; height: 44px;
+    border-radius: 50%;
+    background: var(--orange-light);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 20px;
+    flex-shrink: 0;
+  }
+  .review-name { font-size: 14px; font-weight: 700; }
+  .review-date { font-size: 11px; color: var(--gray); margin-top: 2px; }
+  .review-stars { color: #FFB800; font-size: 16px; letter-spacing: 2px; margin-bottom: 8px; }
+  .review-text { font-size: 14px; line-height: 1.7; color: var(--gray-dark); }
+  .review-source {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    margin-top: 10px;
+    font-size: 11px;
+    color: var(--gray);
   }
 
   /* ===== AREA ===== */
-  .area-section { background: var(--orange-pale); }
-  .area-tags {
-    display: flex;
-    flex-wrap: wrap;
+  .area-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
     gap: 10px;
-    margin-bottom: 20px;
+    margin-top: 20px;
   }
-  .area-tag {
+  .area-item {
     background: var(--white);
-    border: 2px solid var(--orange);
-    color: var(--orange-dark);
+    border: 1.5px solid var(--border);
+    border-radius: var(--radius-sm);
+    padding: 12px 16px;
+    font-size: 13px;
     font-weight: 700;
-    font-size: 14px;
-    padding: 8px 16px;
-    border-radius: 99px;
-    box-shadow: var(--shadow-sm);
+    display: flex;
+    align-items: center;
+    gap: 8px;
   }
+  .area-item::before { content: '📍'; font-size: 14px; }
   .area-note {
+    margin-top: 14px;
     font-size: 13px;
-    color: var(--gray-500);
-    line-height: 1.7;
-    background: var(--white);
-    padding: 14px 16px;
-    border-radius: var(--radius);
-    box-shadow: var(--shadow-sm);
-  }
-
-  /* ===== TESTIMONIALS ===== */
-  .reviews-section { background: var(--gray-100); }
-  .review-cards {
-    display: flex;
-    flex-direction: column;
-    gap: 16px;
-  }
-  .review-card {
-    background: var(--white);
-    border-radius: var(--radius-lg);
-    padding: 22px 20px;
-    box-shadow: var(--shadow-sm);
-    position: relative;
-    opacity: 0;
-    transform: translateY(20px);
-    transition: opacity 0.5s, transform 0.5s;
-  }
-  .review-card.visible { opacity: 1; transform: translateY(0); }
-  .review-card:nth-child(2) { transition-delay: 0.12s; }
-  .review-card:nth-child(3) { transition-delay: 0.24s; }
-  .review-quote {
-    font-size: 40px;
-    color: var(--blue-pale);
-    position: absolute;
-    top: 12px; left: 16px;
-    font-family: Georgia, serif;
-    line-height: 1;
-  }
-  .review-stars {
-    color: var(--orange);
-    font-size: 16px;
-    margin-bottom: 10px;
-    padding-left: 24px;
-  }
-  .review-text {
-    font-size: 14px;
-    line-height: 1.75;
-    color: var(--gray-700);
-    margin-bottom: 14px;
-    padding-left: 24px;
-  }
-  .review-meta {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    border-top: 1px solid var(--gray-200);
-    padding-top: 12px;
-  }
-  .review-avatar {
-    width: 36px; height: 36px;
-    border-radius: 50%;
-    background: var(--blue-pale);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-size: 18px;
-    flex-shrink: 0;
-  }
-  .review-name {
-    font-weight: 700;
-    font-size: 13px;
-    color: var(--blue-dark);
-  }
-  .review-tag {
-    font-size: 11px;
-    color: var(--gray-500);
+    color: var(--gray);
+    text-align: center;
   }
 
   /* ===== FAQ ===== */
-  .faq-section { background: var(--white); }
-  .faq-list {
-    display: flex;
-    flex-direction: column;
-    gap: 12px;
-  }
+  .faq-list { display: flex; flex-direction: column; gap: 12px; margin-top: 24px; }
   .faq-item {
-    border: 2px solid var(--gray-200);
+    background: var(--white);
     border-radius: var(--radius);
     overflow: hidden;
-    transition: border-color 0.2s;
+    border: 1px solid var(--border);
+    box-shadow: var(--shadow-sm);
   }
-  .faq-item.open { border-color: var(--blue-light); }
   .faq-q {
-    width: 100%;
-    background: none;
-    border: none;
-    display: flex;
-    align-items: flex-start;
-    gap: 12px;
-    padding: 18px 16px;
-    text-align: left;
-    cursor: pointer;
-    font-family: 'Noto Sans JP', sans-serif;
+    padding: 16px 20px;
     font-size: 14px;
     font-weight: 700;
-    color: var(--blue-dark);
-    line-height: 1.45;
-  }
-  .faq-q-mark {
-    flex-shrink: 0;
-    width: 24px; height: 24px;
-    background: var(--blue-light);
-    color: var(--white);
-    border-radius: 50%;
     display: flex;
     align-items: center;
-    justify-content: center;
-    font-size: 13px;
-    font-weight: 900;
-    margin-top: 1px;
+    gap: 10px;
+    cursor: pointer;
+    user-select: none;
+  }
+  .faq-q::before {
+    content: 'Q';
+    background: var(--orange);
+    color: var(--white);
+    width: 24px; height: 24px;
+    border-radius: 6px;
+    font-size: 13px; font-weight: 900;
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0;
   }
   .faq-arrow {
     margin-left: auto;
-    flex-shrink: 0;
-    font-size: 18px;
-    color: var(--gray-500);
+    font-size: 12px;
+    color: var(--gray);
     transition: transform 0.3s;
-    margin-top: 2px;
   }
   .faq-item.open .faq-arrow { transform: rotate(180deg); }
   .faq-a {
-    max-height: 0;
-    overflow: hidden;
-    transition: max-height 0.35s ease;
-  }
-  .faq-a-inner {
-    padding: 0 16px 18px 52px;
+    display: none;
+    padding: 0 20px 16px 54px;
     font-size: 13px;
-    line-height: 1.75;
-    color: var(--gray-700);
+    color: var(--gray-dark);
+    line-height: 1.7;
   }
+  .faq-item.open .faq-a { display: block; }
 
-  /* ===== FINAL CTA ===== */
+  /* ===== FINAL CTA SECTION ===== */
   .final-cta {
-    background: linear-gradient(145deg, var(--blue-dark), var(--blue-mid));
+    background: linear-gradient(135deg, #111 0%, #222 100%);
+    padding: 48px 0;
     color: var(--white);
-    padding: 56px 20px 80px;
     text-align: center;
   }
-  .final-cta h2 {
-    color: var(--white);
-    font-size: 26px;
-    margin-bottom: 10px;
+  .final-cta-title {
+    font-size: 22px;
+    font-weight: 900;
+    line-height: 1.4;
+    margin-bottom: 8px;
   }
-  .final-cta p {
-    font-size: 14px;
-    color: rgba(255,255,255,0.8);
-    line-height: 1.7;
-    margin-bottom: 32px;
-  }
-  .final-cta-btns {
+  .final-cta-title .accent { color: var(--orange); }
+  .final-cta-sub { font-size: 14px; color: rgba(255,255,255,0.7); margin-bottom: 28px; }
+  .final-cta-btns { display: flex; flex-direction: column; gap: 14px; }
+
+  /* ===== FIXED BOTTOM CTA ===== */
+  .fixed-cta {
+    position: fixed;
+    bottom: 0; left: 0; right: 0;
+    z-index: 9999;
+    background: var(--white);
+    border-top: 2px solid var(--border);
+    padding: 10px 16px 12px;
     display: flex;
-    flex-direction: column;
-    gap: 14px;
-  }
-  .btn-lg {
-    display: flex;
-    align-items: center;
-    justify-content: center;
     gap: 10px;
-    padding: 20px;
-    border-radius: var(--radius-lg);
-    font-size: 18px;
-    font-weight: 700;
+    box-shadow: 0 -4px 20px rgba(0,0,0,0.12);
+  }
+  .fixed-btn-tel {
+    flex: 1;
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    background: var(--orange);
+    color: var(--white);
+    font-size: 14px; font-weight: 900;
+    padding: 12px 8px;
+    border-radius: var(--radius-sm);
     text-decoration: none;
-    transition: transform 0.15s, box-shadow 0.15s;
+    gap: 2px;
+    box-shadow: 0 3px 10px rgba(255,107,26,0.4);
   }
-  .btn-lg:active { transform: scale(0.97); }
-  .btn-lg-line {
-    background: #06c755;
+  .fixed-btn-tel .icon { font-size: 18px; }
+  .fixed-btn-line {
+    flex: 1.2;
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    background: var(--line-green);
     color: var(--white);
-    box-shadow: 0 8px 28px rgba(6,199,85,0.4);
+    font-size: 14px; font-weight: 900;
+    padding: 12px 8px;
+    border-radius: var(--radius-sm);
+    text-decoration: none;
+    gap: 2px;
+    box-shadow: 0 3px 10px rgba(6,199,85,0.4);
   }
-  .btn-lg-tel {
-    background: var(--orange);
-    color: var(--white);
-    box-shadow: 0 8px 28px rgba(244,124,32,0.4);
-  }
-  .free-badge {
-    display: inline-block;
-    background: var(--orange);
-    color: var(--white);
-    font-size: 11px;
-    font-weight: 700;
-    padding: 3px 10px;
-    border-radius: 99px;
-    margin-bottom: 20px;
-  }
-  .tel-large {
-    font-family: 'Oswald', sans-serif;
-    font-size: 28px;
-    letter-spacing: 1px;
-    display: block;
-    line-height: 1;
-  }
-  .tel-sub { font-size: 12px; opacity: 0.8; display: block; margin-top: 4px; }
+  .fixed-btn-line .icon { font-size: 18px; }
+  .fixed-btn-label { font-size: 10px; font-weight: 500; opacity: 0.85; }
 
   /* ===== FOOTER ===== */
   footer {
-    background: var(--gray-900);
-    color: rgba(255,255,255,0.55);
+    background: var(--black);
+    color: rgba(255,255,255,0.5);
     text-align: center;
-    padding: 24px 20px 90px;
+    padding: 20px;
     font-size: 12px;
-    line-height: 1.7;
+    line-height: 1.8;
   }
-  footer a { color: rgba(255,255,255,0.55); text-decoration: none; }
-
-  /* ===== EMAIL FORM SECTION ===== */
-  .mail-section { background: var(--blue-pale); }
-  .mail-form {
-    background: var(--white);
-    border-radius: var(--radius-lg);
-    padding: 28px 20px;
-    box-shadow: var(--shadow-md);
-  }
-  .form-group {
-    margin-bottom: 18px;
-  }
-  .form-group label {
-    display: block;
-    font-size: 13px;
-    font-weight: 700;
-    color: var(--blue-dark);
-    margin-bottom: 7px;
-  }
-  .form-group label .required {
-    display: inline-block;
-    background: var(--orange);
-    color: var(--white);
-    font-size: 10px;
-    font-weight: 700;
-    padding: 2px 7px;
-    border-radius: 99px;
-    margin-left: 6px;
-    vertical-align: middle;
-  }
-  .form-group label .optional {
-    display: inline-block;
-    background: var(--gray-200);
-    color: var(--gray-500);
-    font-size: 10px;
-    font-weight: 700;
-    padding: 2px 7px;
-    border-radius: 99px;
-    margin-left: 6px;
-    vertical-align: middle;
-  }
-  .form-group input,
-  .form-group select,
-  .form-group textarea {
-    width: 100%;
-    padding: 13px 14px;
-    border: 2px solid var(--gray-200);
-    border-radius: var(--radius);
-    font-family: 'Noto Sans JP', sans-serif;
-    font-size: 15px;
-    color: var(--gray-900);
-    background: var(--white);
-    transition: border-color 0.2s, box-shadow 0.2s;
-    appearance: none;
-    -webkit-appearance: none;
-  }
-  .form-group input:focus,
-  .form-group select:focus,
-  .form-group textarea:focus {
-    outline: none;
-    border-color: var(--blue-light);
-    box-shadow: 0 0 0 3px rgba(45,109,212,0.12);
-  }
-  .form-group textarea {
-    resize: vertical;
-    min-height: 120px;
-    line-height: 1.6;
-  }
-  .form-group select {
-    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%2364748b' stroke-width='1.5' fill='none' stroke-linecap='round'/%3E%3C/svg%3E");
-    background-repeat: no-repeat;
-    background-position: right 14px center;
-    padding-right: 40px;
-  }
-  .form-privacy {
-    font-size: 12px;
-    color: var(--gray-500);
-    line-height: 1.6;
-    margin-bottom: 20px;
-    padding: 12px 14px;
-    background: var(--gray-100);
-    border-radius: var(--radius);
-  }
-  .form-privacy a { color: var(--blue-light); }
-  .form-submit {
-    width: 100%;
-    padding: 18px;
-    background: var(--blue-mid);
-    color: var(--white);
-    border: none;
-    border-radius: var(--radius-lg);
-    font-family: 'Noto Sans JP', sans-serif;
-    font-size: 17px;
-    font-weight: 700;
-    cursor: pointer;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 10px;
-    box-shadow: 0 6px 20px rgba(26,75,168,0.35);
-    transition: transform 0.15s, box-shadow 0.15s, background 0.15s;
-  }
-  .form-submit:hover { background: var(--blue-dark); }
-  .form-submit:active { transform: scale(0.97); box-shadow: none; }
-  .form-success {
-    display: none;
-    text-align: center;
-    padding: 40px 20px;
-  }
-  .form-success-icon { font-size: 56px; margin-bottom: 12px; }
-  .form-success h3 {
-    font-size: 20px;
-    font-weight: 900;
-    color: var(--blue-dark);
-    margin-bottom: 8px;
-  }
-  .form-success p { font-size: 14px; color: var(--gray-500); line-height: 1.7; }
-
-  /* ===== MAIL BUTTON IN FINAL CTA ===== */
-  .btn-lg-mail {
-    background: var(--blue-mid);
-    color: var(--white);
-    box-shadow: 0 8px 28px rgba(26,75,168,0.35);
-  }
-
-  /* ===== ANIMATIONS ===== */
-  @keyframes fadeUp {
-    from { opacity: 0; transform: translateY(24px); }
-    to { opacity: 1; transform: translateY(0); }
-  }
-  @keyframes pulse {
-    0%, 100% { box-shadow: 0 6px 24px rgba(6,199,85,0.4); }
-    50% { box-shadow: 0 6px 32px rgba(6,199,85,0.65); }
-  }
-  .cta-primary { animation: pulse 2.5s infinite; }
 
   /* ===== DIVIDER ===== */
-  .wave-divider {
-    width: 100%;
-    overflow: hidden;
-    line-height: 0;
-  }
-  .wave-divider svg { display: block; width: 100%; }
+  .divider { height: 1px; background: var(--border); margin: 0; }
 
-  /* ===== SCROLL ANIMATION BASE ===== */
-  .anim-target { opacity: 0; transform: translateY(24px); transition: opacity 0.6s, transform 0.6s; }
-  .anim-target.visible { opacity: 1; transform: translateY(0); }
+  /* ===== ANIMATIONS ===== */
+  .fade-in {
+    opacity: 0;
+    transform: translateY(20px);
+    transition: opacity 0.5s ease, transform 0.5s ease;
+  }
+  .fade-in.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  /* ===== EMERGENCY BANNER ===== */
+  .emergency-banner {
+    background: #FFF3EB;
+    border: 2px solid var(--orange);
+    border-radius: var(--radius);
+    padding: 16px 20px;
+    margin: 0 20px 20px;
+    text-align: center;
+  }
+  .emergency-banner strong {
+    display: block;
+    font-size: 15px;
+    font-weight: 900;
+    color: var(--orange);
+    margin-bottom: 4px;
+  }
+  .emergency-banner span { font-size: 13px; color: var(--gray-dark); }
+
+  /* ===== NUMBER ACCENT ===== */
+  .num-accent {
+    font-family: 'Inter', sans-serif;
+    font-weight: 900;
+    color: var(--orange);
+  }
 </style>
 </head>
 <body>
 
-<!-- STICKY BOTTOM CTA -->
-<div class="sticky-cta">
-  <a href="https://lin.ee/XXXXXXX" class="btn-line">
-    <span class="btn-icon">💬</span>
-    LINEで無料相談
+<!-- ===== TOP BAR ===== -->
+<div class="topbar">
+  ⚡ 最短<span>30分</span>で即日対応 ｜ 追加料金<span>0円</span> ｜ 見積<span>無料</span>
+</div>
+
+<!-- ===== HERO ===== -->
+<section class="hero">
+  <div class="container">
+    <div class="hero-badge">今すぐ受付中</div>
+
+    <h1 class="hero-title">
+      <span class="accent">即日対応</span>の<br>
+      不用品回収<br>
+      <span class="accent2">追加料金なし</span>
+    </h1>
+    <p class="hero-subtitle">
+      浜松・掛川・磐田・袋井エリア対応<br>
+      写真を送るだけで無料見積もり
+    </p>
+
+    <div class="price-card">
+      <p class="price-label">🚛 軽トラ積み放題プラン</p>
+      <div class="price-main"><small>¥</small>9,800<small>〜（税込）</small></div>
+      <p class="price-note">✓ 出張費無料 ✓ 追加料金なし ✓ 見積後の請求なし</p>
+    </div>
+
+    <div class="hero-badges">
+      <span class="badge-item">🕐 即日対応</span>
+      <span class="badge-item">🌙 深夜対応OK</span>
+      <span class="badge-item">📦 搬出作業込み</span>
+      <span class="badge-item green">💬 LINE相談OK</span>
+    </div>
+
+    <div class="hero-area">
+      <strong>📍 対応エリア</strong>
+      浜松市・掛川市・磐田市・袋井市・菊川市・御前崎市 ほか静岡県内
+    </div>
+
+    <div class="hero-cta">
+      <a href="https://lin.ee/XXXXXXX" class="btn-line">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.48 2 2 5.92 2 10.72c0 3.14 1.79 5.9 4.52 7.64V22l4.09-2.25c.43.12.89.18 1.39.18 5.52 0 10-3.92 10-8.72S17.52 2 12 2z"/><path fill="rgba(0,0,0,0.15)" d="M8 9.5h8M8 12.5h5" stroke="white" stroke-width="1.5" stroke-linecap="round"/></svg>
+        <span>LINEで無料見積もり<br><small class="btn-sub">写真を送るだけ・最短5分で返信</small></span>
+      </a>
+      <a href="tel:0120-XXX-XXX" class="btn-tel">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 11a19.79 19.79 0 01-3.07-8.68A2 2 0 012 .18h3a2 2 0 012 1.72 12.84 12.84 0 00.7 2.81 2 2 0 01-.45 2.11L6.09 7.91a16 16 0 006 6l1.09-1.09a2 2 0 012.11-.45 12.84 12.84 0 002.81.7A2 2 0 0122 14.92z"/></svg>
+        <span>電話する（無料）<br><small class="btn-sub" style="color:var(--gray);">0120-XXX-XXX ／ 24時間受付</small></span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ===== TRUST STRIP ===== -->
+<div class="trust-strip">
+  <div class="trust-strip-inner">
+    <span class="trust-item">追加料金なし</span>
+    <span class="trust-item">即日対応</span>
+    <span class="trust-item">見積無料</span>
+    <span class="trust-item">搬出作業込み</span>
+    <span class="trust-item">深夜対応OK</span>
+    <span class="trust-item">地域密着</span>
+    <span class="trust-item">追加料金なし</span>
+    <span class="trust-item">即日対応</span>
+    <span class="trust-item">見積無料</span>
+    <span class="trust-item">搬出作業込み</span>
+    <span class="trust-item">深夜対応OK</span>
+    <span class="trust-item">地域密着</span>
+  </div>
+</div>
+
+<!-- ===== LINE SECTION ===== -->
+<section class="line-section">
+  <div class="container">
+    <div class="section-header">
+      <div class="section-label" style="background:rgba(255,255,255,0.2); color:white;">LINE相談</div>
+      <h2 class="section-title" style="color:white; font-size:20px;">
+        LINEで写真を送るだけ<br>最短5分で概算見積もり
+      </h2>
+    </div>
+
+    <div class="line-steps">
+      <div class="line-step">
+        <div class="line-step-num">1</div>
+        <div class="line-step-text">
+          LINEで友だち追加
+          <small>下のボタンをタップするだけ</small>
+        </div>
+      </div>
+      <div class="line-step">
+        <div class="line-step-num">2</div>
+        <div class="line-step-text">
+          回収したいものの写真を送る
+          <small>何点でもOK・状態そのままで大丈夫</small>
+        </div>
+      </div>
+      <div class="line-step">
+        <div class="line-step-num">3</div>
+        <div class="line-step-text">
+          最短5分で概算見積もりをご連絡
+          <small>見積もりに納得したら日時を決めるだけ</small>
+        </div>
+      </div>
+    </div>
+
+    <a href="https://lin.ee/XXXXXXX" class="btn-line-big">
+      <svg viewBox="0 0 40 40" fill="currentColor"><path d="M20 4C11.16 4 4 10.16 4 17.8c0 5.24 3.07 9.83 7.72 12.37L10 36l6.26-3.31c1.19.31 2.44.47 3.74.47 8.84 0 16-6.16 16-13.8S28.84 4 20 4z" fill="#06C755"/><path d="M13 16.5h14M13 21h8" stroke="white" stroke-width="2" stroke-linecap="round"/></svg>
+      LINEで無料見積もりをする
+    </a>
+    <p style="text-align:center; font-size:12px; color:rgba(255,255,255,0.75); margin-top:10px;">
+      ✓ 無料 ✓ キャンセル料なし ✓ しつこい営業なし
+    </p>
+  </div>
+</section>
+
+<!-- ===== REASONS ===== -->
+<section class="section fade-in">
+  <div class="container">
+    <div class="section-header">
+      <div class="section-label">選ばれる理由</div>
+      <h2 class="section-title">地域No.1の<span>安心感</span></h2>
+    </div>
+
+    <div class="reasons-grid">
+      <div class="reason-card">
+        <span class="reason-icon">⚡</span>
+        <div class="reason-title">即日対応</div>
+        <div class="reason-desc">最短30分でお伺い。急な引っ越しや遺品整理にも対応</div>
+      </div>
+      <div class="reason-card">
+        <span class="reason-icon">💰</span>
+        <div class="reason-title">追加料金0円</div>
+        <div class="reason-desc">見積もり後の請求一切なし。当日の追加料金も0円</div>
+      </div>
+      <div class="reason-card">
+        <span class="reason-icon">📝</span>
+        <div class="reason-title">見積無料</div>
+        <div class="reason-desc">現地見積もり・LINE見積もり、どちらも完全無料</div>
+      </div>
+      <div class="reason-card">
+        <span class="reason-icon">💪</span>
+        <div class="reason-title">搬出作業込み</div>
+        <div class="reason-desc">重い家具も全てスタッフが搬出。お客様は立ち会うだけ</div>
+      </div>
+      <div class="reason-card">
+        <span class="reason-icon">🌙</span>
+        <div class="reason-title">深夜対応OK</div>
+        <div class="reason-desc">早朝・深夜も対応可能。ご都合の良い時間帯にお伺い</div>
+      </div>
+      <div class="reason-card">
+        <span class="reason-icon">🏠</span>
+        <div class="reason-title">地域密着対応</div>
+        <div class="reason-desc">浜松・掛川エリアに特化。地元だから素早く対応できる</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== PRICE ===== -->
+<section class="section section-alt fade-in">
+  <div class="container">
+    <div class="section-header">
+      <div class="section-label">料金プラン</div>
+      <h2 class="section-title">明確な料金<span>追加料金なし</span></h2>
+    </div>
+
+    <div class="price-table" style="border-radius:var(--radius); overflow:hidden; box-shadow:var(--shadow);">
+      <div class="price-row highlight">
+        <div>
+          <div class="price-plan-name">🚛 軽トラ積み放題</div>
+          <div class="price-plan-sub">小〜中規模の不用品回収に最適</div>
+        </div>
+        <div class="price-amount"><small>¥</small>9,800<small>〜</small></div>
+      </div>
+      <div class="price-row">
+        <div>
+          <div class="price-plan-name">🚐 1.5t積み放題</div>
+          <div class="price-plan-sub">2〜3部屋分の大量回収に</div>
+        </div>
+        <div class="price-amount"><small>¥</small>19,800<small>〜</small></div>
+      </div>
+      <div class="price-row">
+        <div>
+          <div class="price-plan-name">🚚 2t積み放題</div>
+          <div class="price-plan-sub">丸ごと引っ越し・大型物件に</div>
+        </div>
+        <div class="price-amount"><small>¥</small>29,800<small>〜</small></div>
+      </div>
+      <div class="price-row">
+        <div>
+          <div class="price-plan-name">📦 単品回収</div>
+          <div class="price-plan-sub">冷蔵庫・洗濯機・ベッド etc.</div>
+        </div>
+        <div class="price-amount"><small>¥</small>3,000<small>〜</small></div>
+      </div>
+    </div>
+
+    <div class="price-notes">
+      <span class="price-note-tag">✓ 追加料金0円</span>
+      <span class="price-note-tag">✓ 出張費無料</span>
+      <span class="price-note-tag">✓ 見積後の請求なし</span>
+      <span class="price-note-tag">✓ キャンセル料なし</span>
+    </div>
+
+    <div class="emergency-banner" style="margin: 20px 0 0;">
+      <strong>💬 料金が不安な方へ</strong>
+      <span>LINEに写真を送るだけで、最短5分で無料概算見積もり！<br>見積もりに納得してからのご依頼でOK。</span>
+    </div>
+  </div>
+</section>
+
+<!-- ===== WORKS ===== -->
+<section class="section fade-in">
+  <div class="container">
+    <div class="section-header">
+      <div class="section-label">作業実績</div>
+      <h2 class="section-title">Before / <span>After</span></h2>
+    </div>
+
+    <div class="works-list">
+
+      <div class="work-card">
+        <div class="work-images">
+          <div class="work-img-box">
+            <span class="work-img-label before-label">BEFORE</span>
+            <div class="work-img-placeholder">📦📦<br>📦📦<br><small>回収前</small></div>
+          </div>
+          <div class="work-img-box" style="background:#E8F5EC;">
+            <span class="work-img-label after-label">AFTER</span>
+            <div class="work-img-placeholder">✨<br><small style="color:#06C755;">スッキリ！</small></div>
+          </div>
+        </div>
+        <div class="work-info">
+          <div class="work-title">📍 浜松市 1K片付け</div>
+          <div class="work-meta">
+            <span>⏱ 作業時間：40分</span>
+          </div>
+          <div class="work-price-tag">¥15,000</div>
+        </div>
+      </div>
+
+      <div class="work-card">
+        <div class="work-images">
+          <div class="work-img-box">
+            <span class="work-img-label before-label">BEFORE</span>
+            <div class="work-img-placeholder">🫙🧊<br><small>冷蔵庫・洗濯機</small></div>
+          </div>
+          <div class="work-img-box" style="background:#E8F5EC;">
+            <span class="work-img-label after-label">AFTER</span>
+            <div class="work-img-placeholder">✨<br><small style="color:#06C755;">搬出完了！</small></div>
+          </div>
+        </div>
+        <div class="work-info">
+          <div class="work-title">📍 掛川市 冷蔵庫・洗濯機 回収</div>
+          <div class="work-meta">
+            <span>⏱ 作業時間：20分</span>
+          </div>
+          <div class="work-price-tag">¥9,800</div>
+        </div>
+      </div>
+
+      <div class="work-card">
+        <div class="work-images">
+          <div class="work-img-box">
+            <span class="work-img-label before-label">BEFORE</span>
+            <div class="work-img-placeholder">🛏️🪑<br><small>ベッド・家具多数</small></div>
+          </div>
+          <div class="work-img-box" style="background:#E8F5EC;">
+            <span class="work-img-label after-label">AFTER</span>
+            <div class="work-img-placeholder">✨<br><small style="color:#06C755;">すっきり空間！</small></div>
+          </div>
+        </div>
+        <div class="work-info">
+          <div class="work-title">📍 磐田市 ベッド・家具類 回収</div>
+          <div class="work-meta">
+            <span>⏱ 作業時間：35分</span>
+          </div>
+          <div class="work-price-tag">¥18,000</div>
+        </div>
+      </div>
+
+      <div class="work-card">
+        <div class="work-images">
+          <div class="work-img-box">
+            <span class="work-img-label before-label">BEFORE</span>
+            <div class="work-img-placeholder">🗑️🗑️<br>🗑️🗑️<br><small>ゴミ屋敷状態</small></div>
+          </div>
+          <div class="work-img-box" style="background:#E8F5EC;">
+            <span class="work-img-label after-label">AFTER</span>
+            <div class="work-img-placeholder">🏠✨<br><small style="color:#06C755;">見違えるように！</small></div>
+          </div>
+        </div>
+        <div class="work-info">
+          <div class="work-title">📍 袋井市 ゴミ屋敷清掃</div>
+          <div class="work-meta">
+            <span>⏱ 作業時間：3時間</span>
+          </div>
+          <div class="work-price-tag">¥58,000</div>
+        </div>
+      </div>
+
+    </div>
+    <p style="text-align:center; font-size:12px; color:var(--gray); margin-top:16px;">※実際の作業事例をもとに構成。料金は目安です。</p>
+  </div>
+</section>
+
+<!-- ===== REVIEWS ===== -->
+<section class="section section-alt fade-in">
+  <div class="container">
+    <div class="section-header">
+      <div class="section-label">お客様の声</div>
+      <h2 class="section-title">利用者から<span>高評価</span></h2>
+    </div>
+
+    <div class="reviews-list">
+
+      <div class="review-card">
+        <div class="review-header">
+          <div class="review-avatar">😊</div>
+          <div>
+            <div class="review-name">M.T 様（浜松市）</div>
+            <div class="review-date">2024年11月</div>
+          </div>
+        </div>
+        <div class="review-stars">★★★★★</div>
+        <p class="review-text">急な引っ越しで急遽お願いしたのですが、即日対応してもらえて本当に助かりました。スタッフの方もとても丁寧で、部屋がきれいになって大満足です！</p>
+        <div class="review-source">📍 Google口コミ</div>
+      </div>
+
+      <div class="review-card">
+        <div class="review-header">
+          <div class="review-avatar">🙂</div>
+          <div>
+            <div class="review-name">K.S 様（掛川市）</div>
+            <div class="review-date">2024年10月</div>
+          </div>
+        </div>
+        <div class="review-stars">★★★★★</div>
+        <p class="review-text">他の業者で追加料金を取られた経験があったので心配していましたが、見積もり通りの金額で安心しました。丁寧な説明と誠実な対応に感謝です。</p>
+        <div class="review-source">📍 Google口コミ</div>
+      </div>
+
+      <div class="review-card">
+        <div class="review-header">
+          <div class="review-avatar">😄</div>
+          <div>
+            <div class="review-name">Y.N 様（磐田市）</div>
+            <div class="review-date">2024年10月</div>
+          </div>
+        </div>
+        <div class="review-stars">★★★★★</div>
+        <p class="review-text">LINEで写真を送っただけで、すぐに見積もりが来ました。電話が苦手な私には本当に助かるサービスです。また何かあればお願いしたいと思います！</p>
+        <div class="review-source">📍 Google口コミ</div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ===== AREA ===== -->
+<section class="section fade-in">
+  <div class="container">
+    <div class="section-header">
+      <div class="section-label">対応エリア</div>
+      <h2 class="section-title">静岡県内<span>広域対応</span></h2>
+    </div>
+
+    <div class="area-grid">
+      <div class="area-item">浜松市</div>
+      <div class="area-item">掛川市</div>
+      <div class="area-item">磐田市</div>
+      <div class="area-item">袋井市</div>
+      <div class="area-item">菊川市</div>
+      <div class="area-item">御前崎市</div>
+      <div class="area-item">湖西市</div>
+      <div class="area-item">森町</div>
+    </div>
+    <p class="area-note">
+      上記以外のエリアもお気軽にご相談ください。<br>
+      <strong style="color:var(--orange);">出張費は無料です！</strong>
+    </p>
+  </div>
+</section>
+
+<!-- ===== FAQ ===== -->
+<section class="section section-alt fade-in">
+  <div class="container">
+    <div class="section-header">
+      <div class="section-label">よくある質問</div>
+      <h2 class="section-title">お客様の<span>不安を解消</span></h2>
+    </div>
+
+    <div class="faq-list">
+      <div class="faq-item">
+        <div class="faq-q" onclick="toggleFaq(this)">
+          本当に当日・即日で来てもらえますか？
+          <span class="faq-arrow">▼</span>
+        </div>
+        <div class="faq-a">はい、対応可能です。ご連絡いただいた時点で空きがあれば最短30分でお伺いします。まずはLINEまたはお電話でご確認ください。</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q" onclick="toggleFaq(this)">
+          見積もり後に追加料金が発生することはありますか？
+          <span class="faq-arrow">▼</span>
+        </div>
+        <div class="faq-a">一切ありません。見積もり時にご提示した金額がそのまま最終金額です。追加料金・キャンセル料も0円ですのでご安心ください。</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q" onclick="toggleFaq(this)">
+          大きな家具・家電も回収してもらえますか？
+          <span class="faq-arrow">▼</span>
+        </div>
+        <div class="faq-a">はい、冷蔵庫・洗濯機・ベッド・ソファなどの大型家具・家電もスタッフが搬出まで全て行います。お客様は立ち会うだけでOKです。</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q" onclick="toggleFaq(this)">
+          LINEだけで依頼できますか？
+          <span class="faq-arrow">▼</span>
+        </div>
+        <div class="faq-a">もちろんです！LINEで写真を送っていただければ、日時調整・お支払いまで全てLINEで完結できます。電話が苦手な方にも安心です。</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q" onclick="toggleFaq(this)">
+          不用品の量が多くても大丈夫ですか？
+          <span class="faq-arrow">▼</span>
+        </div>
+        <div class="faq-a">積み放題プランがありますので、量が多い場合もお得にご利用いただけます。ゴミ屋敷の清掃なども対応しておりますので、まずはご相談ください。</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== FINAL CTA ===== -->
+<section class="final-cta">
+  <div class="container">
+    <div style="font-size:36px; margin-bottom:12px;">🚛</div>
+    <h2 class="final-cta-title">
+      「この業者、信頼できそう」<br>
+      そう思ったら今すぐ<span class="accent">連絡</span>を
+    </h2>
+    <p class="final-cta-sub">見積もりは無料。キャンセルも無料。まず相談だけでもOKです。</p>
+
+    <div class="final-cta-btns">
+      <a href="https://lin.ee/XXXXXXX" class="btn-line" style="font-size:18px; padding:20px 24px;">
+        <svg viewBox="0 0 24 24" fill="currentColor" style="width:26px;height:26px;"><path d="M12 2C6.48 2 2 5.92 2 10.72c0 3.14 1.79 5.9 4.52 7.64V22l4.09-2.25c.43.12.89.18 1.39.18 5.52 0 10-3.92 10-8.72S17.52 2 12 2z"/></svg>
+        <span>LINEで無料見積もり<br><small class="btn-sub">写真を送るだけ・最短5分</small></span>
+      </a>
+      <a href="tel:0120-XXX-XXX" class="btn-tel" style="font-size:18px; padding:18px 24px;">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" style="width:22px;height:22px;color:var(--orange);"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 11a19.79 19.79 0 01-3.07-8.68A2 2 0 012 .18h3a2 2 0 012 1.72 12.84 12.84 0 00.7 2.81 2 2 0 01-.45 2.11L6.09 7.91a16 16 0 006 6l1.09-1.09a2 2 0 012.11-.45 12.84 12.84 0 002.81.7A2 2 0 0122 14.92z"/></svg>
+        <span>今すぐ電話する<br><small class="btn-sub" style="color:var(--gray);">0120-XXX-XXX ／ 24時間受付</small></span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ===== FOOTER ===== -->
+<footer>
+  <p style="font-size:14px; font-weight:700; color:rgba(255,255,255,0.8); margin-bottom:6px;">
+    不用品回収サービス ○○○
+  </p>
+  <p>
+    📍 浜松市・掛川市・磐田市・袋井市 ほか静岡県内対応<br>
+    📞 0120-XXX-XXX（24時間受付）<br>
+    💬 LINE相談も受付中
+  </p>
+  <p style="margin-top:12px; font-size:11px;">
+    © 2024 不用品回収サービス ○○○ All Rights Reserved.<br>
+    不用品回収 | 粗大ゴミ回収 | 即日対応 | 静岡・浜松・掛川・格安・見積無料
+  </p>
+</footer>
+
+<!-- ===== FIXED BOTTOM CTA ===== -->
+<div class="fixed-cta">
+  <a href="tel:0120-XXX-XXX" class="fixed-btn-tel">
+    <span class="icon">📞</span>
+    <span>電話する</span>
+    <span class="fixed-btn-label">24時間受付</span>
   </a>
-  <a href="tel:0120-XXX-XXX" class="btn-tel">
-    <span class="btn-icon">📞</span>
-    電話で相談
-  </a>
-  <a href="#mail-form" class="btn-mail">
-    <span class="btn-icon">✉️</span>
-    メール
+  <a href="https://lin.ee/XXXXXXX" class="fixed-btn-line">
+    <span class="icon">💬</span>
+    <span>LINEで無料見積もり</span>
+    <span class="fixed-btn-label">写真を送るだけ</span>
   </a>
 </div>
 
-<!-- HEADER -->
-<header>
-  <div class="logo">お片付け<span>本舗</span></div>
-  <div class="header-tel">
-    <a href="tel:0120-XXX-XXX">☎ 0120-XXX-XXX</a>
-    受付 8:00〜20:00
-  </div>
-</header>
-
-<!-- HERO -->
-<section class="hero">
-  <div class="hero-badge">📦 地域密着・最短即日対応</div>
-  <h1>不用品・ゴミの処分<br><em>まるごとお任せ</em>ください</h1>
-  <p class="hero-sub">
-    引っ越し・遺品整理・ゴミ屋敷まで<br>
-    電話一本でスタッフが伺います。<br>
-    見積もり・出張費は<strong>完全無料</strong>です。
-  </p>
-  <div class="hero-cta">
-    <a href="https://lin.ee/XXXXXXX" class="cta-primary">
-      <span style="font-size:22px">💬</span>
-      LINEで今すぐ無料相談
-    </a>
-    <a href="tel:0120-XXX-XXX" class="cta-secondary">
-      <span style="font-size:22px">📞</span>
-      0120-XXX-XXX
-    </a>
-    <a href="#mail-form" class="cta-secondary" style="background:var(--blue-mid); box-shadow:0 6px 24px rgba(26,75,168,0.4);">
-      <span style="font-size:22px">✉️</span>
-      メールで問い合わせ
-    </a>
-  </div>
-  <p class="hero-note">✅ キャンセル無料　✅ 押し売り一切なし　✅ 年中無休</p>
-  <div class="trust-row">
-    <div class="trust-item">
-      <div class="trust-num">3,200<span style="font-size:14px">件</span></div>
-      <div class="trust-label">累計対応実績</div>
-    </div>
-    <div class="trust-item">
-      <div class="trust-num">4.8<span style="font-size:14px">/5</span></div>
-      <div class="trust-label">お客様満足度</div>
-    </div>
-    <div class="trust-item">
-      <div class="trust-num">最短<span style="font-size:14px">当日</span></div>
-      <div class="trust-label">スピード対応</div>
-    </div>
-  </div>
-</section>
-
-<!-- PRICE -->
-<section class="price-section" id="price">
-  <div class="section-label">PRICE</div>
-  <h2>料金の<span>目安</span></h2>
-  <p class="section-desc">間取りや量によって異なりますが、参考にご覧ください。現地見積もりは無料です。</p>
-  <div class="price-grid">
-    <div class="price-card">
-      <div class="price-icon">📦</div>
-      <div class="price-info">
-        <div class="price-name">単品・小物回収</div>
-        <div class="price-amount">3,000円<small>〜</small></div>
-        <div class="price-note">家電・家具1点から対応</div>
-      </div>
-    </div>
-    <div class="price-card">
-      <div class="price-icon">🏠</div>
-      <div class="price-info">
-        <div class="price-name">1K・ワンルーム</div>
-        <div class="price-amount">18,000円<small>〜</small></div>
-        <div class="price-note">一人暮らしの引っ越し・退去</div>
-      </div>
-    </div>
-    <div class="price-card">
-      <div class="price-icon">🏡</div>
-      <div class="price-info">
-        <div class="price-name">1LDK〜2LDK</div>
-        <div class="price-amount">35,000円<small>〜</small></div>
-        <div class="price-note">ご家族の引っ越しや片付け</div>
-      </div>
-    </div>
-    <div class="price-card">
-      <div class="price-icon">🏘️</div>
-      <div class="price-info">
-        <div class="price-name">3LDK以上・遺品整理</div>
-        <div class="price-amount">60,000円<small>〜</small></div>
-        <div class="price-note">大型・実家まるごとも対応</div>
-      </div>
-    </div>
-  </div>
-  <p class="price-disclaimer">
-    ※ 上記は目安価格です。品目の種類・量・作業難易度により変動します。<br>
-    現地お見積もりは<strong>完全無料</strong>。ご納得いただけない場合は断っていただいて構いません。
-  </p>
-</section>
-
-<!-- SERVICES -->
-<section id="services">
-  <div class="section-label">SERVICE</div>
-  <h2>対応<span>サービス一覧</span></h2>
-  <p class="section-desc">幅広いお困りごとに対応しています。まずはお気軽にご相談ください。</p>
-  <div class="services-grid">
-    <div class="service-card">
-      <div class="service-emoji">🚚</div>
-      <div class="service-name">不用品<br>回収・処分</div>
-    </div>
-    <div class="service-card">
-      <div class="service-emoji">📦</div>
-      <div class="service-name">引っ越し<br>片付け</div>
-    </div>
-    <div class="service-card">
-      <div class="service-emoji">🙏</div>
-      <div class="service-name">遺品整理<br>生前整理</div>
-    </div>
-    <div class="service-card">
-      <div class="service-emoji">🗑️</div>
-      <div class="service-name">ゴミ屋敷<br>清掃</div>
-    </div>
-    <div class="service-card">
-      <div class="service-emoji">📺</div>
-      <div class="service-name">家電・家具<br>1点回収</div>
-    </div>
-    <div class="service-card">
-      <div class="service-emoji">🔨</div>
-      <div class="service-name">ハウスクリーニング<br>・便利屋</div>
-    </div>
-  </div>
-</section>
-
-<!-- WHY US -->
-<section class="why-section" id="why">
-  <div class="section-label" style="color:var(--orange-light)">WHY US</div>
-  <h2>選ばれる<span>5つの理由</span></h2>
-  <p class="section-desc" style="color:rgba(255,255,255,0.65)">地域の皆様から長く選ばれてきた理由があります。</p>
-  <div class="why-grid">
-    <div class="why-card">
-      <div class="why-num">01</div>
-      <div class="why-body">
-        <h3>🕐 最短当日・夜間も対応</h3>
-        <p>急な引っ越しや、お急ぎの処分にも対応。夜20時まで受付、土日祝も稼働しています。</p>
-      </div>
-    </div>
-    <div class="why-card">
-      <div class="why-num">02</div>
-      <div class="why-body">
-        <h3>💰 明朗会計・追加料金なし</h3>
-        <p>お見積もり後に料金が上がることは一切ありません。事前に金額を確認してからご依頼いただけます。</p>
-      </div>
-    </div>
-    <div class="why-card">
-      <div class="why-num">03</div>
-      <div class="why-body">
-        <h3>🪪 許可取得の安心業者</h3>
-        <p>産業廃棄物収集運搬許可・古物商許可を取得済み。法令を守った適正処理でご安心いただけます。</p>
-      </div>
-    </div>
-    <div class="why-card">
-      <div class="why-num">04</div>
-      <div class="why-body">
-        <h3>😊 女性スタッフも在籍</h3>
-        <p>女性のお客様も安心してお任せいただけるよう、女性スタッフによる対応が可能です（要予約）。</p>
-      </div>
-    </div>
-    <div class="why-card">
-      <div class="why-num">05</div>
-      <div class="why-body">
-        <h3>♻️ 買取でお得に処分</h3>
-        <p>状態の良い品物は買取対応。回収費用から差し引けるため、お得に処分していただけます。</p>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- AREA -->
-<section class="area-section" id="area">
-  <div class="section-label">AREA</div>
-  <h2>対応<span>エリア</span></h2>
-  <p class="section-desc">以下の地域を中心に対応しています。記載のないエリアもお気軽にご相談ください。</p>
-  <div class="area-tags">
-    <span class="area-tag">〇〇市</span>
-    <span class="area-tag">△△市</span>
-    <span class="area-tag">□□区</span>
-    <span class="area-tag">◇◇町</span>
-    <span class="area-tag">○○郡</span>
-    <span class="area-tag">周辺エリア</span>
-  </div>
-  <div class="area-note">
-    📍 上記エリア外でも対応できる場合があります。<br>
-    遠方のお客様は別途出張費が発生する場合があります。まずはお問い合わせください。
-  </div>
-</section>
-
-<!-- REVIEWS -->
-<section class="reviews-section" id="reviews">
-  <div class="section-label">VOICE</div>
-  <h2>お客様の<span>声</span></h2>
-  <p class="section-desc">実際にご利用いただいたお客様からのご感想です。</p>
-  <div class="review-cards">
-    <div class="review-card">
-      <div class="review-quote">"</div>
-      <div class="review-stars">★★★★★</div>
-      <p class="review-text">母が亡くなり遺品整理をお願いしました。丁寧に作業していただき、大切なものを傷つけずに仕分けてくれました。スタッフの方の心遣いがとても嬉しかったです。また何かあればお願いしたいと思います。</p>
-      <div class="review-meta">
-        <div class="review-avatar">👩</div>
-        <div>
-          <div class="review-name">M.S 様（50代女性）</div>
-          <div class="review-tag">遺品整理</div>
-        </div>
-      </div>
-    </div>
-    <div class="review-card">
-      <div class="review-quote">"</div>
-      <div class="review-stars">★★★★★</div>
-      <p class="review-text">引っ越しの際に不用品が大量に出てしまい困っていました。電話したその日に来てくれて、テキパキと作業してくれました。料金もわかりやすく、安心してお願いできました。</p>
-      <div class="review-meta">
-        <div class="review-avatar">👨</div>
-        <div>
-          <div class="review-name">T.K 様（34歳男性）</div>
-          <div class="review-tag">不用品回収・引越し</div>
-        </div>
-      </div>
-    </div>
-    <div class="review-card">
-      <div class="review-quote">"</div>
-      <div class="review-stars">★★★★☆</div>
-      <p class="review-text">長年ものが溜まった実家をまるごと片付けてもらいました。重いものも嫌な顔せず運んでくれて、部屋がスッキリしました。買取もしてもらえてお得でした。</p>
-      <div class="review-meta">
-        <div class="review-avatar">👴</div>
-        <div>
-          <div class="review-name">H.Y 様（62歳男性）</div>
-          <div class="review-tag">実家まるごと片付け・買取</div>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- FAQ -->
-<section class="faq-section" id="faq">
-  <div class="section-label">FAQ</div>
-  <h2>よくある<span>ご質問</span></h2>
-  <p class="section-desc">お問い合わせ前にご確認いただけます。</p>
-  <div class="faq-list">
-    <div class="faq-item">
-      <button class="faq-q" onclick="toggleFaq(this)">
-        <span class="faq-q-mark">Q</span>
-        当日対応は可能ですか？
-        <span class="faq-arrow">▼</span>
-      </button>
-      <div class="faq-a">
-        <div class="faq-a-inner">はい、最短で当日の対応が可能です。ただしご状況によっては翌日以降になる場合もあります。まずはお電話またはLINEでご相談ください。</div>
-      </div>
-    </div>
-    <div class="faq-item">
-      <button class="faq-q" onclick="toggleFaq(this)">
-        <span class="faq-q-mark">Q</span>
-        見積もりだけでもお願いできますか？
-        <span class="faq-arrow">▼</span>
-      </button>
-      <div class="faq-a">
-        <div class="faq-a-inner">もちろんです。見積もりは完全無料です。お見積もり後にキャンセルされても費用は一切かかりません。お気軽にご依頼ください。</div>
-      </div>
-    </div>
-    <div class="faq-item">
-      <button class="faq-q" onclick="toggleFaq(this)">
-        <span class="faq-q-mark">Q</span>
-        家電リサイクル品は回収できますか？
-        <span class="faq-arrow">▼</span>
-      </button>
-      <div class="faq-a">
-        <div class="faq-a-inner">テレビ・洗濯機・冷蔵庫・エアコンなどの家電リサイクル対象品も回収対応しています。リサイクル料金は別途ご負担いただく場合があります。詳細はご相談ください。</div>
-      </div>
-    </div>
-    <div class="faq-item">
-      <button class="faq-q" onclick="toggleFaq(this)">
-        <span class="faq-q-mark">Q</span>
-        支払い方法を教えてください。
-        <span class="faq-arrow">▼</span>
-      </button>
-      <div class="faq-a">
-        <div class="faq-a-inner">現金のほか、クレジットカード（VISA・Mastercard等）・PayPayにも対応しています。作業完了後のお支払いとなります。</div>
-      </div>
-    </div>
-    <div class="faq-item">
-      <button class="faq-q" onclick="toggleFaq(this)">
-        <span class="faq-q-mark">Q</span>
-        LINEで写真を送れば概算を教えてもらえますか？
-        <span class="faq-arrow">▼</span>
-      </button>
-      <div class="faq-a">
-        <div class="faq-a-inner">はい、LINEに写真をお送りいただければ概算をご案内することが可能です。正確な金額は現地確認が必要ですが、事前の目安としてお伝えします。ぜひご活用ください。</div>
-      </div>
-    </div>
-    <div class="faq-item">
-      <button class="faq-q" onclick="toggleFaq(this)">
-        <span class="faq-q-mark">Q</span>
-        女性一人でも安心して頼めますか？
-        <span class="faq-arrow">▼</span>
-      </button>
-      <div class="faq-a">
-        <div class="faq-a-inner">はい、もちろんです。ご希望の場合は女性スタッフが対応いたします（要予約・状況により応相談）。安心してご連絡ください。</div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- EMAIL CONTACT FORM -->
-<section class="mail-section" id="mail-form">
-  <div class="section-label">CONTACT</div>
-  <h2>メールで<span>お問い合わせ</span></h2>
-  <p class="section-desc">24時間受付中。通常1営業日以内にご返信します。写真の添付は返信メールでお願いいたします。</p>
-  <div class="mail-form">
-    <div id="contactForm">
-      <div class="form-group">
-        <label>お名前 <span class="required">必須</span></label>
-        <input type="text" id="f-name" placeholder="山田 太郎" autocomplete="name">
-      </div>
-      <div class="form-group">
-        <label>電話番号 <span class="optional">任意</span></label>
-        <input type="tel" id="f-tel" placeholder="090-XXXX-XXXX" autocomplete="tel">
-      </div>
-      <div class="form-group">
-        <label>メールアドレス <span class="required">必須</span></label>
-        <input type="email" id="f-email" placeholder="example@mail.com" autocomplete="email">
-      </div>
-      <div class="form-group">
-        <label>ご依頼内容 <span class="required">必須</span></label>
-        <select id="f-type">
-          <option value="">選択してください</option>
-          <option>不用品回収・処分</option>
-          <option>引っ越し片付け</option>
-          <option>遺品整理・生前整理</option>
-          <option>ゴミ屋敷・大量回収</option>
-          <option>家電・家具1点回収</option>
-          <option>ハウスクリーニング・便利屋</option>
-          <option>その他・まずは相談したい</option>
-        </select>
-      </div>
-      <div class="form-group">
-        <label>お住まいの地域 <span class="optional">任意</span></label>
-        <input type="text" id="f-area" placeholder="例：〇〇市△△町">
-      </div>
-      <div class="form-group">
-        <label>ご相談内容 <span class="required">必須</span></label>
-        <textarea id="f-message" placeholder="例：2LDKの引っ越しで大型家具・家電を処分したいです。来週中に対応可能でしょうか？"></textarea>
-      </div>
-      <div class="form-privacy">
-        入力いただいた個人情報は、お問い合わせへの対応のみに使用し、第三者への提供は行いません。詳細は<a href="#">プライバシーポリシー</a>をご確認ください。
-      </div>
-      <button class="form-submit" onclick="submitForm()">
-        <span style="font-size:20px">✉️</span>
-        送信する（無料・24時間受付）
-      </button>
-    </div>
-    <div class="form-success" id="formSuccess">
-      <div class="form-success-icon">✅</div>
-      <h3>送信が完了しました！</h3>
-      <p>お問い合わせありがとうございます。<br>通常1営業日以内にご返信いたします。<br>お急ぎの場合はお電話またはLINEをご利用ください。</p>
-    </div>
-  </div>
-</section>
-
-<!-- FINAL CTA -->
-<section class="final-cta" id="contact">
-  <div class="free-badge">✅ 無料・即日対応</div>
-  <h2>まずはお気軽に<br>ご相談ください</h2>
-  <p>
-    LINEに写真を送るだけで概算見積もりをお伝えします。<br>
-    電話・メールでも受け付けています。
-  </p>
-  <div class="final-cta-btns">
-    <a href="https://lin.ee/XXXXXXX" class="btn-lg btn-lg-line">
-      <span style="font-size:24px">💬</span>
-      LINEで無料相談する
-    </a>
-    <a href="tel:0120-XXX-XXX" class="btn-lg btn-lg-tel">
-      <span style="font-size:24px">📞</span>
-      <span>
-        <span class="tel-large">0120-XXX-XXX</span>
-        <span class="tel-sub">受付時間 8:00〜20:00 年中無休</span>
-      </span>
-    </a>
-    <a href="#mail-form" class="btn-lg btn-lg-mail">
-      <span style="font-size:24px">✉️</span>
-      <span>
-        <span style="display:block;font-size:17px;font-weight:700;">メールで問い合わせ</span>
-        <span class="tel-sub">24時間受付・1営業日以内に返信</span>
-      </span>
-    </a>
-  </div>
-</section>
-
-<!-- FOOTER -->
-<footer>
-  <p>お片付け本舗　〒XXX-XXXX ○○県○○市○○町X-X-X</p>
-  <p style="margin-top:6px">
-    <a href="#">プライバシーポリシー</a> ｜ <a href="#">特定商取引法に基づく表記</a>
-  </p>
-  <p style="margin-top:10px">© 2024 お片付け本舗 All Rights Reserved.</p>
-</footer>
-
 <script>
   // FAQ toggle
-  function toggleFaq(btn) {
-    const item = btn.closest('.faq-item');
-    const answer = item.querySelector('.faq-a');
-    const isOpen = item.classList.contains('open');
-
-    // Close all
-    document.querySelectorAll('.faq-item').forEach(el => {
-      el.classList.remove('open');
-      el.querySelector('.faq-a').style.maxHeight = '0';
-    });
-
-    if (!isOpen) {
-      item.classList.add('open');
-      answer.style.maxHeight = answer.scrollHeight + 'px';
-    }
+  function toggleFaq(el) {
+    const item = el.closest('.faq-item');
+    item.classList.toggle('open');
   }
 
-  // Scroll animations using IntersectionObserver
+  // Scroll fade-in
   const observer = new IntersectionObserver((entries) => {
     entries.forEach(entry => {
       if (entry.isIntersecting) {
         entry.target.classList.add('visible');
       }
     });
-  }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
-
-  document.querySelectorAll(
-    '.price-card, .service-card, .why-card, .review-card, .anim-target'
-  ).forEach(el => observer.observe(el));
-
-  // Number counter animation
-  function animateCounter(el, end, suffix = '') {
-    let start = 0;
-    const duration = 1400;
-    const step = (timestamp) => {
-      if (!start) start = timestamp;
-      const progress = Math.min((timestamp - start) / duration, 1);
-      const eased = 1 - Math.pow(1 - progress, 3);
-      el.textContent = Math.floor(eased * end).toLocaleString() + suffix;
-      if (progress < 1) requestAnimationFrame(step);
-    };
-    requestAnimationFrame(step);
-  }
-
-  const heroObserver = new IntersectionObserver((entries) => {
-    entries.forEach(entry => {
-      if (entry.isIntersecting) {
-        const nums = document.querySelectorAll('.trust-num');
-        if (nums[0]) animateCounter(nums[0], 3200, '件');
-        heroObserver.disconnect();
-      }
-    });
-  }, { threshold: 0.5 });
-
-  const trustRow = document.querySelector('.trust-row');
-  if (trustRow) heroObserver.observe(trustRow);
-
-  // Contact form submit (demo)
-  function submitForm() {
-    const name = document.getElementById('f-name').value.trim();
-    const email = document.getElementById('f-email').value.trim();
-    const type = document.getElementById('f-type').value;
-    const message = document.getElementById('f-message').value.trim();
-
-    if (!name) { alert('お名前を入力してください。'); return; }
-    if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { alert('正しいメールアドレスを入力してください。'); return; }
-    if (!type) { alert('ご依頼内容を選択してください。'); return; }
-    if (!message) { alert('ご相談内容を入力してください。'); return; }
-
-    // Here you would send to your backend / form service
-    document.getElementById('contactForm').style.display = 'none';
-    document.getElementById('formSuccess').style.display = 'block';
-    document.getElementById('formSuccess').scrollIntoView({ behavior: 'smooth', block: 'center' });
-  }
-
-  // Smooth appear on scroll for general elements
-  const generalObserver = new IntersectionObserver((entries) => {
-    entries.forEach((entry, i) => {
-      if (entry.isIntersecting) {
-        setTimeout(() => entry.target.classList.add('visible'), i * 60);
-      }
-    });
   }, { threshold: 0.1 });
+
+  document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
 </script>
 </body>
 </html>
