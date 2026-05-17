@@ -1,0 +1,1319 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>便利屋・不用品回収｜お片付け本舗 地域密着でスピード対応</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&family=Oswald:wght@600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --blue-dark: #0a2d6e;
+    --blue-mid: #1a4ba8;
+    --blue-light: #2d6dd4;
+    --blue-pale: #e8f0fc;
+    --orange: #f47c20;
+    --orange-dark: #d96510;
+    --orange-light: #ffa64d;
+    --orange-pale: #fff4e8;
+    --white: #ffffff;
+    --gray-100: #f5f7fb;
+    --gray-200: #e2e8f0;
+    --gray-500: #64748b;
+    --gray-700: #334155;
+    --gray-900: #0f172a;
+    --shadow-sm: 0 2px 8px rgba(10,45,110,0.08);
+    --shadow-md: 0 4px 20px rgba(10,45,110,0.13);
+    --shadow-lg: 0 8px 40px rgba(10,45,110,0.18);
+    --radius: 12px;
+    --radius-lg: 20px;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Noto Sans JP', sans-serif;
+    color: var(--gray-900);
+    background: var(--white);
+    overflow-x: hidden;
+  }
+
+  /* ===== STICKY CTA BAR ===== */
+  .sticky-cta {
+    position: fixed;
+    bottom: 0; left: 0; right: 0;
+    z-index: 1000;
+    background: var(--white);
+    box-shadow: 0 -4px 20px rgba(10,45,110,0.15);
+    padding: 12px 16px;
+    display: flex;
+    gap: 10px;
+  }
+  .sticky-cta a {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 14px 8px;
+    border-radius: var(--radius);
+    font-weight: 700;
+    font-size: 15px;
+    text-decoration: none;
+    transition: transform 0.15s, box-shadow 0.15s;
+  }
+  .sticky-cta a:active { transform: scale(0.97); }
+  .btn-line {
+    background: #06c755;
+    color: var(--white);
+    box-shadow: 0 4px 14px rgba(6,199,85,0.35);
+  }
+  .btn-tel {
+    background: var(--orange);
+    color: var(--white);
+    box-shadow: 0 4px 14px rgba(244,124,32,0.35);
+  }
+  .btn-mail {
+    background: var(--blue-mid);
+    color: var(--white);
+    box-shadow: 0 4px 14px rgba(26,75,168,0.35);
+    font-size: 13px;
+  }
+  .btn-icon { font-size: 20px; }
+
+  /* ===== HEADER ===== */
+  header {
+    background: var(--blue-dark);
+    color: var(--white);
+    padding: 12px 20px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    position: sticky;
+    top: 0;
+    z-index: 900;
+    box-shadow: 0 2px 12px rgba(10,45,110,0.3);
+  }
+  .logo {
+    font-family: 'Oswald', sans-serif;
+    font-size: 20px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    color: var(--white);
+  }
+  .logo span { color: var(--orange); }
+  .header-tel {
+    font-size: 13px;
+    color: rgba(255,255,255,0.85);
+    text-align: right;
+  }
+  .header-tel a {
+    color: var(--orange-light);
+    font-weight: 700;
+    font-size: 18px;
+    text-decoration: none;
+    display: block;
+    letter-spacing: 0.5px;
+  }
+
+  /* ===== HERO ===== */
+  .hero {
+    background: linear-gradient(145deg, var(--blue-dark) 0%, var(--blue-mid) 60%, var(--blue-light) 100%);
+    color: var(--white);
+    padding: 48px 20px 60px;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute;
+    top: -60px; right: -60px;
+    width: 240px; height: 240px;
+    background: var(--orange);
+    opacity: 0.12;
+    border-radius: 50%;
+  }
+  .hero::after {
+    content: '';
+    position: absolute;
+    bottom: -80px; left: -40px;
+    width: 200px; height: 200px;
+    background: var(--blue-light);
+    opacity: 0.3;
+    border-radius: 50%;
+  }
+  .hero-badge {
+    display: inline-block;
+    background: var(--orange);
+    color: var(--white);
+    font-size: 13px;
+    font-weight: 700;
+    padding: 5px 14px;
+    border-radius: 99px;
+    margin-bottom: 16px;
+    animation: fadeUp 0.6s ease both;
+  }
+  .hero h1 {
+    font-size: 30px;
+    font-weight: 900;
+    line-height: 1.35;
+    margin-bottom: 14px;
+    animation: fadeUp 0.6s 0.1s ease both;
+  }
+  .hero h1 em {
+    font-style: normal;
+    color: var(--orange-light);
+    position: relative;
+  }
+  .hero-sub {
+    font-size: 15px;
+    line-height: 1.7;
+    color: rgba(255,255,255,0.88);
+    margin-bottom: 28px;
+    animation: fadeUp 0.6s 0.2s ease both;
+  }
+  .hero-cta {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    animation: fadeUp 0.6s 0.3s ease both;
+  }
+  .cta-primary {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    background: #06c755;
+    color: var(--white);
+    font-size: 18px;
+    font-weight: 700;
+    padding: 18px;
+    border-radius: var(--radius);
+    text-decoration: none;
+    box-shadow: 0 6px 24px rgba(6,199,85,0.4);
+    transition: transform 0.2s, box-shadow 0.2s;
+  }
+  .cta-primary:active { transform: scale(0.97); }
+  .cta-secondary {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    background: var(--orange);
+    color: var(--white);
+    font-size: 18px;
+    font-weight: 700;
+    padding: 18px;
+    border-radius: var(--radius);
+    text-decoration: none;
+    box-shadow: 0 6px 24px rgba(244,124,32,0.4);
+    transition: transform 0.2s, box-shadow 0.2s;
+  }
+  .cta-secondary:active { transform: scale(0.97); }
+  .hero-note {
+    margin-top: 14px;
+    font-size: 12px;
+    color: rgba(255,255,255,0.65);
+    text-align: center;
+    animation: fadeUp 0.6s 0.4s ease both;
+  }
+  .trust-row {
+    display: flex;
+    gap: 12px;
+    margin-top: 28px;
+    animation: fadeUp 0.6s 0.5s ease both;
+  }
+  .trust-item {
+    flex: 1;
+    background: rgba(255,255,255,0.12);
+    border-radius: var(--radius);
+    padding: 14px 8px;
+    text-align: center;
+    backdrop-filter: blur(4px);
+    border: 1px solid rgba(255,255,255,0.15);
+  }
+  .trust-num {
+    font-family: 'Oswald', sans-serif;
+    font-size: 26px;
+    font-weight: 700;
+    color: var(--orange-light);
+    line-height: 1;
+  }
+  .trust-label {
+    font-size: 11px;
+    color: rgba(255,255,255,0.8);
+    margin-top: 4px;
+    line-height: 1.3;
+  }
+
+  /* ===== SECTION COMMON ===== */
+  section { padding: 60px 20px; }
+  .section-label {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--orange);
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    margin-bottom: 10px;
+  }
+  .section-label::before {
+    content: '';
+    width: 24px; height: 3px;
+    background: var(--orange);
+    border-radius: 2px;
+  }
+  h2 {
+    font-size: 24px;
+    font-weight: 900;
+    color: var(--blue-dark);
+    line-height: 1.35;
+    margin-bottom: 8px;
+  }
+  h2 span { color: var(--orange); }
+  .section-desc {
+    font-size: 14px;
+    color: var(--gray-500);
+    line-height: 1.7;
+    margin-bottom: 32px;
+  }
+
+  /* ===== PRICE ===== */
+  .price-section { background: var(--gray-100); }
+  .price-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+  .price-card {
+    background: var(--white);
+    border-radius: var(--radius-lg);
+    padding: 22px 20px;
+    box-shadow: var(--shadow-sm);
+    border-left: 5px solid var(--blue-light);
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    opacity: 0;
+    transform: translateX(-20px);
+    transition: opacity 0.5s, transform 0.5s, box-shadow 0.2s;
+  }
+  .price-card.visible {
+    opacity: 1;
+    transform: translateX(0);
+  }
+  .price-card:nth-child(2) { transition-delay: 0.1s; }
+  .price-card:nth-child(3) { transition-delay: 0.2s; }
+  .price-card:nth-child(4) { transition-delay: 0.3s; }
+  .price-card:active { box-shadow: var(--shadow-md); }
+  .price-icon { font-size: 32px; flex-shrink: 0; }
+  .price-info { flex: 1; }
+  .price-name {
+    font-weight: 700;
+    font-size: 15px;
+    color: var(--blue-dark);
+    margin-bottom: 4px;
+  }
+  .price-amount {
+    font-family: 'Oswald', sans-serif;
+    font-size: 22px;
+    font-weight: 700;
+    color: var(--orange);
+  }
+  .price-amount small {
+    font-family: 'Noto Sans JP', sans-serif;
+    font-size: 12px;
+    color: var(--gray-500);
+    font-weight: 400;
+  }
+  .price-note {
+    font-size: 11px;
+    color: var(--gray-500);
+    margin-top: 3px;
+    line-height: 1.4;
+  }
+  .price-disclaimer {
+    margin-top: 16px;
+    padding: 14px 16px;
+    background: var(--blue-pale);
+    border-radius: var(--radius);
+    font-size: 12px;
+    color: var(--blue-mid);
+    line-height: 1.6;
+  }
+
+  /* ===== SERVICES ===== */
+  .services-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px;
+  }
+  .service-card {
+    background: var(--white);
+    border-radius: var(--radius-lg);
+    padding: 22px 16px;
+    text-align: center;
+    box-shadow: var(--shadow-sm);
+    border: 2px solid transparent;
+    transition: border-color 0.2s, box-shadow 0.2s, transform 0.2s;
+    opacity: 0;
+    transform: translateY(20px);
+    transition: opacity 0.5s, transform 0.5s;
+  }
+  .service-card.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  .service-card:nth-child(2) { transition-delay: 0.08s; }
+  .service-card:nth-child(3) { transition-delay: 0.16s; }
+  .service-card:nth-child(4) { transition-delay: 0.24s; }
+  .service-card:nth-child(5) { transition-delay: 0.32s; }
+  .service-card:nth-child(6) { transition-delay: 0.40s; }
+  .service-emoji { font-size: 34px; margin-bottom: 10px; }
+  .service-name {
+    font-weight: 700;
+    font-size: 14px;
+    color: var(--blue-dark);
+    line-height: 1.3;
+  }
+
+  /* ===== WHY US ===== */
+  .why-section { background: var(--blue-dark); color: var(--white); }
+  .why-section h2 { color: var(--white); }
+  .why-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+  .why-card {
+    display: flex;
+    gap: 16px;
+    align-items: flex-start;
+    background: rgba(255,255,255,0.07);
+    border: 1px solid rgba(255,255,255,0.12);
+    border-radius: var(--radius-lg);
+    padding: 20px;
+    opacity: 0;
+    transform: translateY(20px);
+    transition: opacity 0.5s, transform 0.5s;
+  }
+  .why-card.visible { opacity: 1; transform: translateY(0); }
+  .why-card:nth-child(2) { transition-delay: 0.1s; }
+  .why-card:nth-child(3) { transition-delay: 0.2s; }
+  .why-card:nth-child(4) { transition-delay: 0.3s; }
+  .why-card:nth-child(5) { transition-delay: 0.4s; }
+  .why-num {
+    font-family: 'Oswald', sans-serif;
+    font-size: 36px;
+    font-weight: 700;
+    color: var(--orange);
+    line-height: 1;
+    flex-shrink: 0;
+    width: 40px;
+  }
+  .why-body h3 {
+    font-size: 16px;
+    font-weight: 700;
+    margin-bottom: 6px;
+    color: var(--orange-light);
+  }
+  .why-body p {
+    font-size: 13px;
+    line-height: 1.7;
+    color: rgba(255,255,255,0.78);
+  }
+
+  /* ===== AREA ===== */
+  .area-section { background: var(--orange-pale); }
+  .area-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 20px;
+  }
+  .area-tag {
+    background: var(--white);
+    border: 2px solid var(--orange);
+    color: var(--orange-dark);
+    font-weight: 700;
+    font-size: 14px;
+    padding: 8px 16px;
+    border-radius: 99px;
+    box-shadow: var(--shadow-sm);
+  }
+  .area-note {
+    font-size: 13px;
+    color: var(--gray-500);
+    line-height: 1.7;
+    background: var(--white);
+    padding: 14px 16px;
+    border-radius: var(--radius);
+    box-shadow: var(--shadow-sm);
+  }
+
+  /* ===== TESTIMONIALS ===== */
+  .reviews-section { background: var(--gray-100); }
+  .review-cards {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+  .review-card {
+    background: var(--white);
+    border-radius: var(--radius-lg);
+    padding: 22px 20px;
+    box-shadow: var(--shadow-sm);
+    position: relative;
+    opacity: 0;
+    transform: translateY(20px);
+    transition: opacity 0.5s, transform 0.5s;
+  }
+  .review-card.visible { opacity: 1; transform: translateY(0); }
+  .review-card:nth-child(2) { transition-delay: 0.12s; }
+  .review-card:nth-child(3) { transition-delay: 0.24s; }
+  .review-quote {
+    font-size: 40px;
+    color: var(--blue-pale);
+    position: absolute;
+    top: 12px; left: 16px;
+    font-family: Georgia, serif;
+    line-height: 1;
+  }
+  .review-stars {
+    color: var(--orange);
+    font-size: 16px;
+    margin-bottom: 10px;
+    padding-left: 24px;
+  }
+  .review-text {
+    font-size: 14px;
+    line-height: 1.75;
+    color: var(--gray-700);
+    margin-bottom: 14px;
+    padding-left: 24px;
+  }
+  .review-meta {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    border-top: 1px solid var(--gray-200);
+    padding-top: 12px;
+  }
+  .review-avatar {
+    width: 36px; height: 36px;
+    border-radius: 50%;
+    background: var(--blue-pale);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 18px;
+    flex-shrink: 0;
+  }
+  .review-name {
+    font-weight: 700;
+    font-size: 13px;
+    color: var(--blue-dark);
+  }
+  .review-tag {
+    font-size: 11px;
+    color: var(--gray-500);
+  }
+
+  /* ===== FAQ ===== */
+  .faq-section { background: var(--white); }
+  .faq-list {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+  .faq-item {
+    border: 2px solid var(--gray-200);
+    border-radius: var(--radius);
+    overflow: hidden;
+    transition: border-color 0.2s;
+  }
+  .faq-item.open { border-color: var(--blue-light); }
+  .faq-q {
+    width: 100%;
+    background: none;
+    border: none;
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    padding: 18px 16px;
+    text-align: left;
+    cursor: pointer;
+    font-family: 'Noto Sans JP', sans-serif;
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--blue-dark);
+    line-height: 1.45;
+  }
+  .faq-q-mark {
+    flex-shrink: 0;
+    width: 24px; height: 24px;
+    background: var(--blue-light);
+    color: var(--white);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 13px;
+    font-weight: 900;
+    margin-top: 1px;
+  }
+  .faq-arrow {
+    margin-left: auto;
+    flex-shrink: 0;
+    font-size: 18px;
+    color: var(--gray-500);
+    transition: transform 0.3s;
+    margin-top: 2px;
+  }
+  .faq-item.open .faq-arrow { transform: rotate(180deg); }
+  .faq-a {
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.35s ease;
+  }
+  .faq-a-inner {
+    padding: 0 16px 18px 52px;
+    font-size: 13px;
+    line-height: 1.75;
+    color: var(--gray-700);
+  }
+
+  /* ===== FINAL CTA ===== */
+  .final-cta {
+    background: linear-gradient(145deg, var(--blue-dark), var(--blue-mid));
+    color: var(--white);
+    padding: 56px 20px 80px;
+    text-align: center;
+  }
+  .final-cta h2 {
+    color: var(--white);
+    font-size: 26px;
+    margin-bottom: 10px;
+  }
+  .final-cta p {
+    font-size: 14px;
+    color: rgba(255,255,255,0.8);
+    line-height: 1.7;
+    margin-bottom: 32px;
+  }
+  .final-cta-btns {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+  .btn-lg {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    padding: 20px;
+    border-radius: var(--radius-lg);
+    font-size: 18px;
+    font-weight: 700;
+    text-decoration: none;
+    transition: transform 0.15s, box-shadow 0.15s;
+  }
+  .btn-lg:active { transform: scale(0.97); }
+  .btn-lg-line {
+    background: #06c755;
+    color: var(--white);
+    box-shadow: 0 8px 28px rgba(6,199,85,0.4);
+  }
+  .btn-lg-tel {
+    background: var(--orange);
+    color: var(--white);
+    box-shadow: 0 8px 28px rgba(244,124,32,0.4);
+  }
+  .free-badge {
+    display: inline-block;
+    background: var(--orange);
+    color: var(--white);
+    font-size: 11px;
+    font-weight: 700;
+    padding: 3px 10px;
+    border-radius: 99px;
+    margin-bottom: 20px;
+  }
+  .tel-large {
+    font-family: 'Oswald', sans-serif;
+    font-size: 28px;
+    letter-spacing: 1px;
+    display: block;
+    line-height: 1;
+  }
+  .tel-sub { font-size: 12px; opacity: 0.8; display: block; margin-top: 4px; }
+
+  /* ===== FOOTER ===== */
+  footer {
+    background: var(--gray-900);
+    color: rgba(255,255,255,0.55);
+    text-align: center;
+    padding: 24px 20px 90px;
+    font-size: 12px;
+    line-height: 1.7;
+  }
+  footer a { color: rgba(255,255,255,0.55); text-decoration: none; }
+
+  /* ===== EMAIL FORM SECTION ===== */
+  .mail-section { background: var(--blue-pale); }
+  .mail-form {
+    background: var(--white);
+    border-radius: var(--radius-lg);
+    padding: 28px 20px;
+    box-shadow: var(--shadow-md);
+  }
+  .form-group {
+    margin-bottom: 18px;
+  }
+  .form-group label {
+    display: block;
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--blue-dark);
+    margin-bottom: 7px;
+  }
+  .form-group label .required {
+    display: inline-block;
+    background: var(--orange);
+    color: var(--white);
+    font-size: 10px;
+    font-weight: 700;
+    padding: 2px 7px;
+    border-radius: 99px;
+    margin-left: 6px;
+    vertical-align: middle;
+  }
+  .form-group label .optional {
+    display: inline-block;
+    background: var(--gray-200);
+    color: var(--gray-500);
+    font-size: 10px;
+    font-weight: 700;
+    padding: 2px 7px;
+    border-radius: 99px;
+    margin-left: 6px;
+    vertical-align: middle;
+  }
+  .form-group input,
+  .form-group select,
+  .form-group textarea {
+    width: 100%;
+    padding: 13px 14px;
+    border: 2px solid var(--gray-200);
+    border-radius: var(--radius);
+    font-family: 'Noto Sans JP', sans-serif;
+    font-size: 15px;
+    color: var(--gray-900);
+    background: var(--white);
+    transition: border-color 0.2s, box-shadow 0.2s;
+    appearance: none;
+    -webkit-appearance: none;
+  }
+  .form-group input:focus,
+  .form-group select:focus,
+  .form-group textarea:focus {
+    outline: none;
+    border-color: var(--blue-light);
+    box-shadow: 0 0 0 3px rgba(45,109,212,0.12);
+  }
+  .form-group textarea {
+    resize: vertical;
+    min-height: 120px;
+    line-height: 1.6;
+  }
+  .form-group select {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%2364748b' stroke-width='1.5' fill='none' stroke-linecap='round'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 14px center;
+    padding-right: 40px;
+  }
+  .form-privacy {
+    font-size: 12px;
+    color: var(--gray-500);
+    line-height: 1.6;
+    margin-bottom: 20px;
+    padding: 12px 14px;
+    background: var(--gray-100);
+    border-radius: var(--radius);
+  }
+  .form-privacy a { color: var(--blue-light); }
+  .form-submit {
+    width: 100%;
+    padding: 18px;
+    background: var(--blue-mid);
+    color: var(--white);
+    border: none;
+    border-radius: var(--radius-lg);
+    font-family: 'Noto Sans JP', sans-serif;
+    font-size: 17px;
+    font-weight: 700;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    box-shadow: 0 6px 20px rgba(26,75,168,0.35);
+    transition: transform 0.15s, box-shadow 0.15s, background 0.15s;
+  }
+  .form-submit:hover { background: var(--blue-dark); }
+  .form-submit:active { transform: scale(0.97); box-shadow: none; }
+  .form-success {
+    display: none;
+    text-align: center;
+    padding: 40px 20px;
+  }
+  .form-success-icon { font-size: 56px; margin-bottom: 12px; }
+  .form-success h3 {
+    font-size: 20px;
+    font-weight: 900;
+    color: var(--blue-dark);
+    margin-bottom: 8px;
+  }
+  .form-success p { font-size: 14px; color: var(--gray-500); line-height: 1.7; }
+
+  /* ===== MAIL BUTTON IN FINAL CTA ===== */
+  .btn-lg-mail {
+    background: var(--blue-mid);
+    color: var(--white);
+    box-shadow: 0 8px 28px rgba(26,75,168,0.35);
+  }
+
+  /* ===== ANIMATIONS ===== */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(24px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes pulse {
+    0%, 100% { box-shadow: 0 6px 24px rgba(6,199,85,0.4); }
+    50% { box-shadow: 0 6px 32px rgba(6,199,85,0.65); }
+  }
+  .cta-primary { animation: pulse 2.5s infinite; }
+
+  /* ===== DIVIDER ===== */
+  .wave-divider {
+    width: 100%;
+    overflow: hidden;
+    line-height: 0;
+  }
+  .wave-divider svg { display: block; width: 100%; }
+
+  /* ===== SCROLL ANIMATION BASE ===== */
+  .anim-target { opacity: 0; transform: translateY(24px); transition: opacity 0.6s, transform 0.6s; }
+  .anim-target.visible { opacity: 1; transform: translateY(0); }
+</style>
+</head>
+<body>
+
+<!-- STICKY BOTTOM CTA -->
+<div class="sticky-cta">
+  <a href="https://lin.ee/XXXXXXX" class="btn-line">
+    <span class="btn-icon">💬</span>
+    LINEで無料相談
+  </a>
+  <a href="tel:0120-XXX-XXX" class="btn-tel">
+    <span class="btn-icon">📞</span>
+    電話で相談
+  </a>
+  <a href="#mail-form" class="btn-mail">
+    <span class="btn-icon">✉️</span>
+    メール
+  </a>
+</div>
+
+<!-- HEADER -->
+<header>
+  <div class="logo">お片付け<span>本舗</span></div>
+  <div class="header-tel">
+    <a href="tel:0120-XXX-XXX">☎ 0120-XXX-XXX</a>
+    受付 8:00〜20:00
+  </div>
+</header>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-badge">📦 地域密着・最短即日対応</div>
+  <h1>不用品・ゴミの処分<br><em>まるごとお任せ</em>ください</h1>
+  <p class="hero-sub">
+    引っ越し・遺品整理・ゴミ屋敷まで<br>
+    電話一本でスタッフが伺います。<br>
+    見積もり・出張費は<strong>完全無料</strong>です。
+  </p>
+  <div class="hero-cta">
+    <a href="https://lin.ee/XXXXXXX" class="cta-primary">
+      <span style="font-size:22px">💬</span>
+      LINEで今すぐ無料相談
+    </a>
+    <a href="tel:0120-XXX-XXX" class="cta-secondary">
+      <span style="font-size:22px">📞</span>
+      0120-XXX-XXX
+    </a>
+    <a href="#mail-form" class="cta-secondary" style="background:var(--blue-mid); box-shadow:0 6px 24px rgba(26,75,168,0.4);">
+      <span style="font-size:22px">✉️</span>
+      メールで問い合わせ
+    </a>
+  </div>
+  <p class="hero-note">✅ キャンセル無料　✅ 押し売り一切なし　✅ 年中無休</p>
+  <div class="trust-row">
+    <div class="trust-item">
+      <div class="trust-num">3,200<span style="font-size:14px">件</span></div>
+      <div class="trust-label">累計対応実績</div>
+    </div>
+    <div class="trust-item">
+      <div class="trust-num">4.8<span style="font-size:14px">/5</span></div>
+      <div class="trust-label">お客様満足度</div>
+    </div>
+    <div class="trust-item">
+      <div class="trust-num">最短<span style="font-size:14px">当日</span></div>
+      <div class="trust-label">スピード対応</div>
+    </div>
+  </div>
+</section>
+
+<!-- PRICE -->
+<section class="price-section" id="price">
+  <div class="section-label">PRICE</div>
+  <h2>料金の<span>目安</span></h2>
+  <p class="section-desc">間取りや量によって異なりますが、参考にご覧ください。現地見積もりは無料です。</p>
+  <div class="price-grid">
+    <div class="price-card">
+      <div class="price-icon">📦</div>
+      <div class="price-info">
+        <div class="price-name">単品・小物回収</div>
+        <div class="price-amount">3,000円<small>〜</small></div>
+        <div class="price-note">家電・家具1点から対応</div>
+      </div>
+    </div>
+    <div class="price-card">
+      <div class="price-icon">🏠</div>
+      <div class="price-info">
+        <div class="price-name">1K・ワンルーム</div>
+        <div class="price-amount">18,000円<small>〜</small></div>
+        <div class="price-note">一人暮らしの引っ越し・退去</div>
+      </div>
+    </div>
+    <div class="price-card">
+      <div class="price-icon">🏡</div>
+      <div class="price-info">
+        <div class="price-name">1LDK〜2LDK</div>
+        <div class="price-amount">35,000円<small>〜</small></div>
+        <div class="price-note">ご家族の引っ越しや片付け</div>
+      </div>
+    </div>
+    <div class="price-card">
+      <div class="price-icon">🏘️</div>
+      <div class="price-info">
+        <div class="price-name">3LDK以上・遺品整理</div>
+        <div class="price-amount">60,000円<small>〜</small></div>
+        <div class="price-note">大型・実家まるごとも対応</div>
+      </div>
+    </div>
+  </div>
+  <p class="price-disclaimer">
+    ※ 上記は目安価格です。品目の種類・量・作業難易度により変動します。<br>
+    現地お見積もりは<strong>完全無料</strong>。ご納得いただけない場合は断っていただいて構いません。
+  </p>
+</section>
+
+<!-- SERVICES -->
+<section id="services">
+  <div class="section-label">SERVICE</div>
+  <h2>対応<span>サービス一覧</span></h2>
+  <p class="section-desc">幅広いお困りごとに対応しています。まずはお気軽にご相談ください。</p>
+  <div class="services-grid">
+    <div class="service-card">
+      <div class="service-emoji">🚚</div>
+      <div class="service-name">不用品<br>回収・処分</div>
+    </div>
+    <div class="service-card">
+      <div class="service-emoji">📦</div>
+      <div class="service-name">引っ越し<br>片付け</div>
+    </div>
+    <div class="service-card">
+      <div class="service-emoji">🙏</div>
+      <div class="service-name">遺品整理<br>生前整理</div>
+    </div>
+    <div class="service-card">
+      <div class="service-emoji">🗑️</div>
+      <div class="service-name">ゴミ屋敷<br>清掃</div>
+    </div>
+    <div class="service-card">
+      <div class="service-emoji">📺</div>
+      <div class="service-name">家電・家具<br>1点回収</div>
+    </div>
+    <div class="service-card">
+      <div class="service-emoji">🔨</div>
+      <div class="service-name">ハウスクリーニング<br>・便利屋</div>
+    </div>
+  </div>
+</section>
+
+<!-- WHY US -->
+<section class="why-section" id="why">
+  <div class="section-label" style="color:var(--orange-light)">WHY US</div>
+  <h2>選ばれる<span>5つの理由</span></h2>
+  <p class="section-desc" style="color:rgba(255,255,255,0.65)">地域の皆様から長く選ばれてきた理由があります。</p>
+  <div class="why-grid">
+    <div class="why-card">
+      <div class="why-num">01</div>
+      <div class="why-body">
+        <h3>🕐 最短当日・夜間も対応</h3>
+        <p>急な引っ越しや、お急ぎの処分にも対応。夜20時まで受付、土日祝も稼働しています。</p>
+      </div>
+    </div>
+    <div class="why-card">
+      <div class="why-num">02</div>
+      <div class="why-body">
+        <h3>💰 明朗会計・追加料金なし</h3>
+        <p>お見積もり後に料金が上がることは一切ありません。事前に金額を確認してからご依頼いただけます。</p>
+      </div>
+    </div>
+    <div class="why-card">
+      <div class="why-num">03</div>
+      <div class="why-body">
+        <h3>🪪 許可取得の安心業者</h3>
+        <p>産業廃棄物収集運搬許可・古物商許可を取得済み。法令を守った適正処理でご安心いただけます。</p>
+      </div>
+    </div>
+    <div class="why-card">
+      <div class="why-num">04</div>
+      <div class="why-body">
+        <h3>😊 女性スタッフも在籍</h3>
+        <p>女性のお客様も安心してお任せいただけるよう、女性スタッフによる対応が可能です（要予約）。</p>
+      </div>
+    </div>
+    <div class="why-card">
+      <div class="why-num">05</div>
+      <div class="why-body">
+        <h3>♻️ 買取でお得に処分</h3>
+        <p>状態の良い品物は買取対応。回収費用から差し引けるため、お得に処分していただけます。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- AREA -->
+<section class="area-section" id="area">
+  <div class="section-label">AREA</div>
+  <h2>対応<span>エリア</span></h2>
+  <p class="section-desc">以下の地域を中心に対応しています。記載のないエリアもお気軽にご相談ください。</p>
+  <div class="area-tags">
+    <span class="area-tag">〇〇市</span>
+    <span class="area-tag">△△市</span>
+    <span class="area-tag">□□区</span>
+    <span class="area-tag">◇◇町</span>
+    <span class="area-tag">○○郡</span>
+    <span class="area-tag">周辺エリア</span>
+  </div>
+  <div class="area-note">
+    📍 上記エリア外でも対応できる場合があります。<br>
+    遠方のお客様は別途出張費が発生する場合があります。まずはお問い合わせください。
+  </div>
+</section>
+
+<!-- REVIEWS -->
+<section class="reviews-section" id="reviews">
+  <div class="section-label">VOICE</div>
+  <h2>お客様の<span>声</span></h2>
+  <p class="section-desc">実際にご利用いただいたお客様からのご感想です。</p>
+  <div class="review-cards">
+    <div class="review-card">
+      <div class="review-quote">"</div>
+      <div class="review-stars">★★★★★</div>
+      <p class="review-text">母が亡くなり遺品整理をお願いしました。丁寧に作業していただき、大切なものを傷つけずに仕分けてくれました。スタッフの方の心遣いがとても嬉しかったです。また何かあればお願いしたいと思います。</p>
+      <div class="review-meta">
+        <div class="review-avatar">👩</div>
+        <div>
+          <div class="review-name">M.S 様（50代女性）</div>
+          <div class="review-tag">遺品整理</div>
+        </div>
+      </div>
+    </div>
+    <div class="review-card">
+      <div class="review-quote">"</div>
+      <div class="review-stars">★★★★★</div>
+      <p class="review-text">引っ越しの際に不用品が大量に出てしまい困っていました。電話したその日に来てくれて、テキパキと作業してくれました。料金もわかりやすく、安心してお願いできました。</p>
+      <div class="review-meta">
+        <div class="review-avatar">👨</div>
+        <div>
+          <div class="review-name">T.K 様（34歳男性）</div>
+          <div class="review-tag">不用品回収・引越し</div>
+        </div>
+      </div>
+    </div>
+    <div class="review-card">
+      <div class="review-quote">"</div>
+      <div class="review-stars">★★★★☆</div>
+      <p class="review-text">長年ものが溜まった実家をまるごと片付けてもらいました。重いものも嫌な顔せず運んでくれて、部屋がスッキリしました。買取もしてもらえてお得でした。</p>
+      <div class="review-meta">
+        <div class="review-avatar">👴</div>
+        <div>
+          <div class="review-name">H.Y 様（62歳男性）</div>
+          <div class="review-tag">実家まるごと片付け・買取</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="faq-section" id="faq">
+  <div class="section-label">FAQ</div>
+  <h2>よくある<span>ご質問</span></h2>
+  <p class="section-desc">お問い合わせ前にご確認いただけます。</p>
+  <div class="faq-list">
+    <div class="faq-item">
+      <button class="faq-q" onclick="toggleFaq(this)">
+        <span class="faq-q-mark">Q</span>
+        当日対応は可能ですか？
+        <span class="faq-arrow">▼</span>
+      </button>
+      <div class="faq-a">
+        <div class="faq-a-inner">はい、最短で当日の対応が可能です。ただしご状況によっては翌日以降になる場合もあります。まずはお電話またはLINEでご相談ください。</div>
+      </div>
+    </div>
+    <div class="faq-item">
+      <button class="faq-q" onclick="toggleFaq(this)">
+        <span class="faq-q-mark">Q</span>
+        見積もりだけでもお願いできますか？
+        <span class="faq-arrow">▼</span>
+      </button>
+      <div class="faq-a">
+        <div class="faq-a-inner">もちろんです。見積もりは完全無料です。お見積もり後にキャンセルされても費用は一切かかりません。お気軽にご依頼ください。</div>
+      </div>
+    </div>
+    <div class="faq-item">
+      <button class="faq-q" onclick="toggleFaq(this)">
+        <span class="faq-q-mark">Q</span>
+        家電リサイクル品は回収できますか？
+        <span class="faq-arrow">▼</span>
+      </button>
+      <div class="faq-a">
+        <div class="faq-a-inner">テレビ・洗濯機・冷蔵庫・エアコンなどの家電リサイクル対象品も回収対応しています。リサイクル料金は別途ご負担いただく場合があります。詳細はご相談ください。</div>
+      </div>
+    </div>
+    <div class="faq-item">
+      <button class="faq-q" onclick="toggleFaq(this)">
+        <span class="faq-q-mark">Q</span>
+        支払い方法を教えてください。
+        <span class="faq-arrow">▼</span>
+      </button>
+      <div class="faq-a">
+        <div class="faq-a-inner">現金のほか、クレジットカード（VISA・Mastercard等）・PayPayにも対応しています。作業完了後のお支払いとなります。</div>
+      </div>
+    </div>
+    <div class="faq-item">
+      <button class="faq-q" onclick="toggleFaq(this)">
+        <span class="faq-q-mark">Q</span>
+        LINEで写真を送れば概算を教えてもらえますか？
+        <span class="faq-arrow">▼</span>
+      </button>
+      <div class="faq-a">
+        <div class="faq-a-inner">はい、LINEに写真をお送りいただければ概算をご案内することが可能です。正確な金額は現地確認が必要ですが、事前の目安としてお伝えします。ぜひご活用ください。</div>
+      </div>
+    </div>
+    <div class="faq-item">
+      <button class="faq-q" onclick="toggleFaq(this)">
+        <span class="faq-q-mark">Q</span>
+        女性一人でも安心して頼めますか？
+        <span class="faq-arrow">▼</span>
+      </button>
+      <div class="faq-a">
+        <div class="faq-a-inner">はい、もちろんです。ご希望の場合は女性スタッフが対応いたします（要予約・状況により応相談）。安心してご連絡ください。</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EMAIL CONTACT FORM -->
+<section class="mail-section" id="mail-form">
+  <div class="section-label">CONTACT</div>
+  <h2>メールで<span>お問い合わせ</span></h2>
+  <p class="section-desc">24時間受付中。通常1営業日以内にご返信します。写真の添付は返信メールでお願いいたします。</p>
+  <div class="mail-form">
+    <div id="contactForm">
+      <div class="form-group">
+        <label>お名前 <span class="required">必須</span></label>
+        <input type="text" id="f-name" placeholder="山田 太郎" autocomplete="name">
+      </div>
+      <div class="form-group">
+        <label>電話番号 <span class="optional">任意</span></label>
+        <input type="tel" id="f-tel" placeholder="090-XXXX-XXXX" autocomplete="tel">
+      </div>
+      <div class="form-group">
+        <label>メールアドレス <span class="required">必須</span></label>
+        <input type="email" id="f-email" placeholder="example@mail.com" autocomplete="email">
+      </div>
+      <div class="form-group">
+        <label>ご依頼内容 <span class="required">必須</span></label>
+        <select id="f-type">
+          <option value="">選択してください</option>
+          <option>不用品回収・処分</option>
+          <option>引っ越し片付け</option>
+          <option>遺品整理・生前整理</option>
+          <option>ゴミ屋敷・大量回収</option>
+          <option>家電・家具1点回収</option>
+          <option>ハウスクリーニング・便利屋</option>
+          <option>その他・まずは相談したい</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label>お住まいの地域 <span class="optional">任意</span></label>
+        <input type="text" id="f-area" placeholder="例：〇〇市△△町">
+      </div>
+      <div class="form-group">
+        <label>ご相談内容 <span class="required">必須</span></label>
+        <textarea id="f-message" placeholder="例：2LDKの引っ越しで大型家具・家電を処分したいです。来週中に対応可能でしょうか？"></textarea>
+      </div>
+      <div class="form-privacy">
+        入力いただいた個人情報は、お問い合わせへの対応のみに使用し、第三者への提供は行いません。詳細は<a href="#">プライバシーポリシー</a>をご確認ください。
+      </div>
+      <button class="form-submit" onclick="submitForm()">
+        <span style="font-size:20px">✉️</span>
+        送信する（無料・24時間受付）
+      </button>
+    </div>
+    <div class="form-success" id="formSuccess">
+      <div class="form-success-icon">✅</div>
+      <h3>送信が完了しました！</h3>
+      <p>お問い合わせありがとうございます。<br>通常1営業日以内にご返信いたします。<br>お急ぎの場合はお電話またはLINEをご利用ください。</p>
+    </div>
+  </div>
+</section>
+
+<!-- FINAL CTA -->
+<section class="final-cta" id="contact">
+  <div class="free-badge">✅ 無料・即日対応</div>
+  <h2>まずはお気軽に<br>ご相談ください</h2>
+  <p>
+    LINEに写真を送るだけで概算見積もりをお伝えします。<br>
+    電話・メールでも受け付けています。
+  </p>
+  <div class="final-cta-btns">
+    <a href="https://lin.ee/XXXXXXX" class="btn-lg btn-lg-line">
+      <span style="font-size:24px">💬</span>
+      LINEで無料相談する
+    </a>
+    <a href="tel:0120-XXX-XXX" class="btn-lg btn-lg-tel">
+      <span style="font-size:24px">📞</span>
+      <span>
+        <span class="tel-large">0120-XXX-XXX</span>
+        <span class="tel-sub">受付時間 8:00〜20:00 年中無休</span>
+      </span>
+    </a>
+    <a href="#mail-form" class="btn-lg btn-lg-mail">
+      <span style="font-size:24px">✉️</span>
+      <span>
+        <span style="display:block;font-size:17px;font-weight:700;">メールで問い合わせ</span>
+        <span class="tel-sub">24時間受付・1営業日以内に返信</span>
+      </span>
+    </a>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <p>お片付け本舗　〒XXX-XXXX ○○県○○市○○町X-X-X</p>
+  <p style="margin-top:6px">
+    <a href="#">プライバシーポリシー</a> ｜ <a href="#">特定商取引法に基づく表記</a>
+  </p>
+  <p style="margin-top:10px">© 2024 お片付け本舗 All Rights Reserved.</p>
+</footer>
+
+<script>
+  // FAQ toggle
+  function toggleFaq(btn) {
+    const item = btn.closest('.faq-item');
+    const answer = item.querySelector('.faq-a');
+    const isOpen = item.classList.contains('open');
+
+    // Close all
+    document.querySelectorAll('.faq-item').forEach(el => {
+      el.classList.remove('open');
+      el.querySelector('.faq-a').style.maxHeight = '0';
+    });
+
+    if (!isOpen) {
+      item.classList.add('open');
+      answer.style.maxHeight = answer.scrollHeight + 'px';
+    }
+  }
+
+  // Scroll animations using IntersectionObserver
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('visible');
+      }
+    });
+  }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+
+  document.querySelectorAll(
+    '.price-card, .service-card, .why-card, .review-card, .anim-target'
+  ).forEach(el => observer.observe(el));
+
+  // Number counter animation
+  function animateCounter(el, end, suffix = '') {
+    let start = 0;
+    const duration = 1400;
+    const step = (timestamp) => {
+      if (!start) start = timestamp;
+      const progress = Math.min((timestamp - start) / duration, 1);
+      const eased = 1 - Math.pow(1 - progress, 3);
+      el.textContent = Math.floor(eased * end).toLocaleString() + suffix;
+      if (progress < 1) requestAnimationFrame(step);
+    };
+    requestAnimationFrame(step);
+  }
+
+  const heroObserver = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        const nums = document.querySelectorAll('.trust-num');
+        if (nums[0]) animateCounter(nums[0], 3200, '件');
+        heroObserver.disconnect();
+      }
+    });
+  }, { threshold: 0.5 });
+
+  const trustRow = document.querySelector('.trust-row');
+  if (trustRow) heroObserver.observe(trustRow);
+
+  // Contact form submit (demo)
+  function submitForm() {
+    const name = document.getElementById('f-name').value.trim();
+    const email = document.getElementById('f-email').value.trim();
+    const type = document.getElementById('f-type').value;
+    const message = document.getElementById('f-message').value.trim();
+
+    if (!name) { alert('お名前を入力してください。'); return; }
+    if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { alert('正しいメールアドレスを入力してください。'); return; }
+    if (!type) { alert('ご依頼内容を選択してください。'); return; }
+    if (!message) { alert('ご相談内容を入力してください。'); return; }
+
+    // Here you would send to your backend / form service
+    document.getElementById('contactForm').style.display = 'none';
+    document.getElementById('formSuccess').style.display = 'block';
+    document.getElementById('formSuccess').scrollIntoView({ behavior: 'smooth', block: 'center' });
+  }
+
+  // Smooth appear on scroll for general elements
+  const generalObserver = new IntersectionObserver((entries) => {
+    entries.forEach((entry, i) => {
+      if (entry.isIntersecting) {
+        setTimeout(() => entry.target.classList.add('visible'), i * 60);
+      }
+    });
+  }, { threshold: 0.1 });
+</script>
+</body>
+</html>
